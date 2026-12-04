@@ -88,7 +88,7 @@ const DEFAULT_MENU_ITEMS = [
     name: 'Caramel Latte',
     category: 'Hot Coffee',
     image: 'hot-drinks/caramel-latte.png',
-    price: 6.00,
+    price: 39.00,
     calories: 340,
     description: 'Espresso and steamed milk finished with buttery caramel sweetness.',
     inStock: true
