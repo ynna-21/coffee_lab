@@ -988,9 +988,53 @@ function setCurrentUser(user) {
     }
   }
 }
+function escapeSearchHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function buildHeaderSearchControl() {
+  const hasQuery = Boolean(guestSearchQuery);
+  return `
+    <div class="header-search-wrap" id="headerSearchWrap">
+      <button type="button"
+        class="header-search-toggle ${hasQuery ? 'has-query' : ''}"
+        id="headerSearchToggle"
+        onclick="toggleHeaderSearch(event)"
+        aria-haspopup="true"
+        aria-expanded="false"
+        aria-label="Search menu"
+        title="Search drinks &amp; pastries">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+      </button>
+      <form class="header-search-popover" id="headerSearchPopover" onsubmit="submitMenuSearch(event)" hidden>
+        <div class="header-search-field">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+          <input type="search"
+            id="headerMenuSearchInput"
+            value="${escapeSearchHtml(guestSearchRawQuery)}"
+            placeholder="Search drinks, pastries..."
+            oninput="handleMenuSearch(this.value)"
+            aria-label="Search drinks and pastries">
+          <button type="button"
+            class="header-search-clear"
+            id="headerSearchClearBtn"
+            onclick="clearMenuSearch()"
+            aria-label="Clear search"
+            ${hasQuery ? '' : 'hidden'}>&times;</button>
+        </div>
+      </form>
+    </div>
+  `;
+}
 
 function toggleAccountDropdown(event) {
   if (event) event.stopPropagation();
+  closeHeaderSearch();
   const dropdown = document.getElementById('customerAccountDropdown');
   const trigger = document.querySelector('.customer-account-header');
   if (!dropdown || !trigger) return;
@@ -1004,6 +1048,31 @@ function closeAccountDropdown() {
   const trigger = document.querySelector('.customer-account-header');
   if (dropdown) dropdown.hidden = true;
   if (trigger) trigger.setAttribute('aria-expanded', 'false');
+}
+
+function toggleHeaderSearch(event) {
+  if (event) event.stopPropagation();
+  closeAccountDropdown();
+  const popover = document.getElementById('headerSearchPopover');
+  const toggle = document.getElementById('headerSearchToggle');
+  const input = document.getElementById('headerMenuSearchInput');
+  if (!popover || !toggle) return;
+  const willOpen = popover.hidden;
+  popover.hidden = !willOpen;
+  toggle.setAttribute('aria-expanded', String(willOpen));
+  if (willOpen && input) {
+    setTimeout(() => {
+      input.focus();
+      input.select();
+    }, 10);
+  }
+}
+
+function closeHeaderSearch() {
+  const popover = document.getElementById('headerSearchPopover');
+  const toggle = document.getElementById('headerSearchToggle');
+  if (popover) popover.hidden = true;
+  if (toggle) toggle.setAttribute('aria-expanded', 'false');
 }
 
 function logout() {
@@ -1020,12 +1089,14 @@ function updateAuthPill() {
 
   if (!state.currentUser) {
     authPill.innerHTML = `
+      ${buildHeaderSearchControl()}
       <button class="btn btn-primary btn-sm" onclick="navigateTo('authView')">
         Sign In / Join &rarr;
       </button>
     `;
   } else if (state.currentUser.role === 'guest') {
     authPill.innerHTML = `
+      ${buildHeaderSearchControl()}
       <span class="auth-badge badge-guest">
         <span>Guest User</span>
       </span>
@@ -1039,6 +1110,7 @@ function updateAuthPill() {
     const cartCount = state.guestCart ? state.guestCart.reduce((sum, i) => sum + i.qty, 0) : 0;
     const cartLabel = cartCount === 0 ? 'Open cart — empty' : `Open cart — ${cartCount} item${cartCount === 1 ? '' : 's'}`;
     authPill.innerHTML = `
+      ${buildHeaderSearchControl()}
       <div class="customer-account-menu-wrap">
       <button class="customer-account-header" onclick="toggleAccountDropdown(event)" aria-haspopup="true" aria-expanded="false" title="Account options">
         <svg class="customer-account-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"></circle><path d="M4.5 21v-2a7.5 7.5 0 0 1 15 0v2"></path></svg>
@@ -1116,7 +1188,6 @@ function updateRoleNav() {
       <button class="nav-link ${state.currentView === 'aboutView' ? 'active' : ''}" onclick="navigateTo('aboutView')">About</button>
       <button class="nav-link ${reservationNavActive ? 'active' : ''}" onclick="scrollToReservation()">Reservations</button>
       <button class="nav-link ${state.currentView === 'guestView' ? 'active' : ''}" onclick="navigateTo('guestView'); switchGuestSubView('menu');">Menu</button>
-      <label class="header-menu-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg><input type="search" placeholder="Search drinks, pastries..." oninput="handleMenuSearch(this.value)" onclick="openMenuSearch()" aria-label="Search drinks and pastries"></label>
     `;
     if (guestSubNav) guestSubNav.style.display = 'none';
   } else if (state.currentUser.role === 'guest') {
@@ -1127,7 +1198,6 @@ function updateRoleNav() {
       <button class="nav-link ${state.currentView === 'aboutView' ? 'active' : ''}" onclick="navigateTo('aboutView')">About</button>
       <button class="nav-link ${reservationNavActive ? 'active' : ''}" onclick="scrollToReservation()">Reservations</button>
       <button class="nav-link ${(state.currentView === 'guestView' && state.guestSubView === 'menu') ? 'active' : ''}" onclick="navigateTo('guestView'); switchGuestSubView('menu');">Menu</button>
-      <label class="header-menu-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg><input type="search" placeholder="Search drinks, pastries..." oninput="handleMenuSearch(this.value)" onclick="openMenuSearch()" aria-label="Search drinks and pastries"></label>
       <button class="nav-link ${(state.currentView === 'guestView' && state.guestSubView === 'orders') ? 'active' : ''}" onclick="navigateTo('guestView'); switchGuestSubView('orders');">My Orders</button>
     `;
     if (guestSubNav) guestSubNav.style.display = 'flex';
@@ -1139,7 +1209,6 @@ function updateRoleNav() {
       <button class="nav-link ${state.currentView === 'aboutView' ? 'active' : ''}" onclick="navigateTo('aboutView')">About</button>
       <button class="nav-link ${reservationNavActive ? 'active' : ''}" onclick="scrollToReservation()">Reservations</button>
       <button class="nav-link ${(state.currentView === 'guestView' && state.guestSubView === 'menu') ? 'active' : ''}" onclick="navigateTo('guestView'); switchGuestSubView('menu');">Menu</button>
-      <label class="header-menu-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg><input type="search" placeholder="Search drinks, pastries..." oninput="handleMenuSearch(this.value)" onclick="openMenuSearch()" aria-label="Search drinks and pastries"></label>
     `;
     if (guestSubNav) guestSubNav.style.display = 'flex';
   } else if (state.currentUser.role === 'cashier') {
@@ -1425,6 +1494,7 @@ function renderAdminReservationsTable() {
 
 let guestFilterCategory = 'all';
 let guestSearchQuery = '';
+let guestSearchRawQuery = '';
 
 function switchGuestSubView(viewName, btnEl) {
   // Guard: Cart and Orders are only accessible when a user is logged in (guest or member)
@@ -1476,18 +1546,59 @@ function filterMenuCategory(cat, btnEl) {
 }
 
 function openMenuSearch() {
-  navigateTo('guestView');
-  switchGuestSubView('menu');
-  const searchInput = document.getElementById('guestSearchInput');
-  if (searchInput) {
-    searchInput.focus();
-    searchInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  }
+  toggleHeaderSearch();
 }
 
 function handleMenuSearch(val) {
-  guestSearchQuery = val.toLowerCase();
+  guestSearchRawQuery = String(val || '').trim();
+  guestSearchQuery = guestSearchRawQuery.toLowerCase();
+
+  const toggle = document.getElementById('headerSearchToggle');
+  const clearBtn = document.getElementById('headerSearchClearBtn');
+  if (toggle) toggle.classList.toggle('has-query', Boolean(guestSearchQuery));
+  if (clearBtn) clearBtn.hidden = !guestSearchQuery;
+
+  if (guestSearchQuery && guestFilterCategory !== 'all') {
+    guestFilterCategory = 'all';
+    const filterButtons = document.querySelectorAll('#categoryFilterBar .tab-btn');
+    filterButtons.forEach((btn, idx) => btn.classList.toggle('active', idx === 0));
+  }
+
+  if (state.currentView !== 'guestView') {
+    navigateTo('guestView');
+  }
+  if (state.guestSubView !== 'menu') {
+    switchGuestSubView('menu');
+    return;
+  }
   renderGuestMenu();
+}
+
+function submitMenuSearch(event) {
+  if (event) event.preventDefault();
+  const input = document.getElementById('headerMenuSearchInput');
+  if (input) handleMenuSearch(input.value);
+  closeHeaderSearch();
+  const grid = document.getElementById('guestMenuGrid');
+  if (grid) grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function clearMenuSearch() {
+  guestSearchRawQuery = '';
+  guestSearchQuery = '';
+  const input = document.getElementById('headerMenuSearchInput');
+  const popover = document.getElementById('headerSearchPopover');
+  const toggle = document.getElementById('headerSearchToggle');
+  const clearBtn = document.getElementById('headerSearchClearBtn');
+  if (input) {
+    input.value = '';
+    if (popover && !popover.hidden) input.focus();
+  }
+  if (toggle) toggle.classList.remove('has-query');
+  if (clearBtn) clearBtn.hidden = true;
+  if (state.currentView === 'guestView') {
+    renderGuestMenu();
+  }
 }
 
 function renderGuestMenu() {
@@ -1501,15 +1612,24 @@ function renderGuestMenu() {
     const matchesCategory = (guestFilterCategory === 'all') || (item.category === guestFilterCategory);
     const searchableName = String(item.name || '').toLowerCase();
     const searchableDescription = String(item.description || '').toLowerCase();
+    const searchableCategory = String(item.category || '').toLowerCase();
     const matchesSearch = searchableName.includes(guestSearchQuery) ||
-                          searchableDescription.includes(guestSearchQuery);
+                          searchableDescription.includes(guestSearchQuery) ||
+                          searchableCategory.includes(guestSearchQuery);
     return matchesCategory && matchesSearch;
   });
 
   filtered.sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }));
 
+  const activeSearchBanner = guestSearchQuery
+    ? `<div class="menu-search-active-banner" style="grid-column: 1 / -1;">
+         <span>Showing results for <strong>&ldquo;${escapeSearchHtml(guestSearchRawQuery)}&rdquo;</strong> (${filtered.length} found)</span>
+         <button type="button" class="btn btn-outline btn-sm" onclick="clearMenuSearch()">Clear Search</button>
+       </div>`
+    : '';
+
   if (filtered.length === 0) {
-    container.innerHTML = `
+    container.innerHTML = activeSearchBanner + `
       <div style="grid-column: 1 / -1; text-align: center; padding: 3rem; color: #8c7a6b;">
         <h3>No coffee or pastries match your search</h3>
         <p>Try clearing filters or search terms.</p>
@@ -1525,7 +1645,7 @@ function renderGuestMenu() {
        </div>`
     : '';
 
-  container.innerHTML = categoryHeading + filtered.map(item => `
+  container.innerHTML = activeSearchBanner + categoryHeading + filtered.map(item => `
     <div class="menu-card ${item.inStock ? '' : 'out-of-stock'}">
       ${!item.inStock ? '<span class="out-of-stock-pill">Sold Out</span>' : ''}
       ${item.image ? `<div class="menu-card-image-wrap"><img class="menu-card-image" src="./${item.image}" alt="${item.name}" loading="lazy" onerror="this.onerror=null;this.src='./coffee-lab-logo.jpg';this.classList.add('image-fallback');" ></div>` : ''}
@@ -3364,6 +3484,23 @@ window.addEventListener('DOMContentLoaded', () => {
   initAuth();
 });
 
+document.addEventListener('click', (event) => {
+  const searchWrap = document.getElementById('headerSearchWrap');
+  if (searchWrap && !searchWrap.contains(event.target)) {
+    closeHeaderSearch();
+  }
+  const accountWrap = document.querySelector('.customer-account-menu-wrap');
+  if (accountWrap && !accountWrap.contains(event.target)) {
+    closeAccountDropdown();
+  }
+});
+
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape') {
+    closeHeaderSearch();
+    closeAccountDropdown();
+  }
+});
 
 // ============================================================================
 // ADMIN CSV REPORT EXPORTS
