@@ -4908,3 +4908,145 @@ body {
 #adminView .order-audit-filters > strong {
   color: #F7E8D6 !important;
 }
+
+/* Polished Study, Work, Relax, Enjoy hero bar & feature cards */
+#homeAboutView .home-hero-values {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  margin-top: 2rem;
+  max-width: 500px;
+  padding: 0.75rem 0.35rem;
+  background: rgba(255, 250, 242, 0.8);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(117, 64, 31, 0.18);
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(50, 25, 14, 0.08);
+}
+
+#homeAboutView .home-hero-values .hero-value-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0.5rem;
+  color: #3d2011;
+  border-right: 1px solid rgba(117, 64, 31, 0.16);
+}
+
+#homeAboutView .home-hero-values .hero-value-item:last-child {
+  border-right: 0;
+}
+
+#homeAboutView .home-hero-values .value-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(117, 64, 31, 0.09);
+  color: #75401f;
+  border: 1px solid rgba(117, 64, 31, 0.14);
+  font-size: 1rem;
+  line-height: 1;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+#homeAboutView .home-hero-values .hero-value-item:hover .value-icon {
+  background: #75401f;
+  color: #fff8ef;
+  transform: translateY(-2px);
+}
+
+#homeAboutView .home-hero-values .value-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #3d2011;
+}
+
+#homeAboutView .home-feature-strip {
+  width: 100%;
+  margin: 0 !important;
+  padding: 2.25rem clamp(1rem, 5vw, 4.5rem) 2.5rem !important;
+  background: #f8f1e7 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+#homeAboutView .home-feature-strip .strip-item {
+  background: #fffaf2 !important;
+  border: 1px solid #e2d1bc !important;
+  border-top: 3px solid #8b4b27 !important;
+  border-radius: 14px;
+  padding: 1.5rem 1.35rem;
+  box-shadow: 0 6px 20px rgba(50, 25, 14, 0.06) !important;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+#homeAboutView .home-feature-strip .strip-item:hover {
+  transform: translateY(-3px);
+  border-top-color: #67351d !important;
+  box-shadow: 0 10px 26px rgba(50, 25, 14, 0.1) !important;
+}
+
+#homeAboutView .home-feature-strip .strip-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+#homeAboutView .home-feature-strip .strip-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(117, 64, 31, 0.09);
+  color: #75401f;
+  border: 1px solid rgba(117, 64, 31, 0.14);
+}
+
+#homeAboutView .home-feature-strip .strip-num {
+  background: transparent !important;
+  color: #9a6b48 !important;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  padding: 0;
+  margin: 0;
+}
+
+#homeAboutView .home-feature-strip .strip-item h4 {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #32190e;
+  margin-bottom: 0.45rem;
+}
+
+#homeAboutView .home-feature-strip .strip-item p {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: #5f422e !important;
+  margin: 0;
+}
+
+@media (max-width: 540px) {
+  #homeAboutView .home-hero-values {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    padding: 0.75rem;
+  }
+  #homeAboutView .home-hero-values .hero-value-item {
+    border-right: 0;
+    padding: 0.45rem;
+  }
+}
