@@ -753,8 +753,7 @@ function resetToSampleData() {
 // ============================================================================
 
 const state = {
-  currentView: 'homeAboutView',
-  guestSubView: 'menu',
+  currentView: 'authView',  guestSubView: 'menu',
   currentUser: null,
   guestCart: [],
   posTicket: [],
@@ -834,33 +833,17 @@ function scrollToAbout() {
 
 function initAuth() {
   const resDateInput = document.getElementById('resDate');
+
   if (resDateInput) {
     resDateInput.value = new Date().toISOString().split('T')[0];
     resDateInput.min = new Date().toISOString().split('T')[0];
   }
 
-  const savedUser = sessionStorage.getItem(STORAGE_KEYS.USER);
-  if (savedUser) {
-    try {
-      state.currentUser = JSON.parse(savedUser);
-    } catch (e) {
-      state.currentUser = null;
-    }
-  }
+  // Always start at the login page after reloading.
+  state.currentUser = null;
+  sessionStorage.removeItem(STORAGE_KEYS.USER);
 
-  if (state.currentUser && state.currentUser.role === 'cashier') {
-    navigateTo('cashierView');
-  } else if (state.currentUser && state.currentUser.role === 'admin') {
-    navigateTo('adminView');
-  } else if (
-    state.currentUser &&
-    (state.currentUser.role === 'member' || state.currentUser.role === 'guest')
-  ) {
-    navigateTo('guestView');
-  } else {
-    navigateTo('authView');
-  }
-
+  navigateTo('authView');
   updateAuthPill();
 }
 
@@ -1101,16 +1084,15 @@ function updateAuthPill() {
       </button>
     `;
   } else if (state.currentUser.role === 'guest') {
-    // GUEST LOGGED IN:
-    // Guests can browse the menu and use their cart.
-    // My Orders is reserved for registered members.
-    roleNav.innerHTML = `
-      <button class="nav-link ${state.currentView === 'homeAboutView' ? 'active' : ''}" onclick="navigateTo('homeAboutView')">Home</button>
-      <button class="nav-link ${state.currentView === 'aboutView' ? 'active' : ''}" onclick="navigateTo('aboutView')">About</button>
-      <button class="nav-link ${reservationNavActive ? 'active' : ''}" onclick="scrollToReservation()">Reservations</button>
-      <button class="nav-link ${(state.currentView === 'guestView' && state.guestSubView === 'menu') ? 'active' : ''}" onclick="navigateTo('guestView'); switchGuestSubView('menu');">Menu</button>
-    `;
-    if (guestSubNav) guestSubNav.style.display = 'flex';
+    authPill.innerHTML = `
+      ${buildHeaderSearchControl()}
+      <span class="auth-badge badge-guest">
+        <span>Guest User</span>
+      </span>
+      <button class="btn-switch-role" onclick="logout()">Exit</button>
+      <button class="btn btn-primary btn-sm" onclick="navigateTo('authView')">
+        Join Us! &rarr;
+      </button>
     `;
   } else if (state.currentUser.role === 'member') {
     const points = (state.currentUser.loyalty && state.currentUser.loyalty.points) || 0;
@@ -1207,15 +1189,13 @@ function updateRoleNav() {
       <button class="nav-link ${state.currentView === 'guestView' ? 'active' : ''}" onclick="navigateTo('guestView'); switchGuestSubView('menu');">Menu</button>
     `;
     if (guestSubNav) guestSubNav.style.display = 'none';
-  } else if (state.currentUser.role === 'guest') {
-    // GUEST LOGGED IN:
-    // Cart tab and My Orders tab are displayed
+   } else if (state.currentUser.role === 'guest') {
+    // GUEST LOGGED IN: No My Orders navigation button.
     roleNav.innerHTML = `
       <button class="nav-link ${state.currentView === 'homeAboutView' ? 'active' : ''}" onclick="navigateTo('homeAboutView')">Home</button>
       <button class="nav-link ${state.currentView === 'aboutView' ? 'active' : ''}" onclick="navigateTo('aboutView')">About</button>
       <button class="nav-link ${reservationNavActive ? 'active' : ''}" onclick="scrollToReservation()">Reservations</button>
       <button class="nav-link ${(state.currentView === 'guestView' && state.guestSubView === 'menu') ? 'active' : ''}" onclick="navigateTo('guestView'); switchGuestSubView('menu');">Menu</button>
-      <button class="nav-link ${(state.currentView === 'guestView' && state.guestSubView === 'orders') ? 'active' : ''}" onclick="navigateTo('guestView'); switchGuestSubView('orders');">My Orders</button>
     `;
     if (guestSubNav) guestSubNav.style.display = 'flex';
   } else if (state.currentUser.role === 'member') {
