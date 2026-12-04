@@ -5352,3 +5352,36 @@ body {
     width: min(300px, calc(100vw - 1.5rem));
   }
 }
+
+/* COFFEE LAB - UNIFORM MENU PRODUCT IMAGES */
+
+.menu-card-image-wrap {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    aspect-ratio: 0.93 / 1;
+    height: auto;
+    overflow: hidden;
+    background: #ffffff !important;
+    border: none !important;
+    border-radius: 10px;
+    box-shadow: none !important;
+}
+
+.menu-card-image {
+    display: block !important;
+    width: 100%;
+    height: 100%;
+    object-fit: contain !important;
+    object-position: center center !important;
+    background: #ffffff !important;
+    padding: 0 !important;
+}
+
+/* Keep fallback images properly contained */
+.menu-card-image.image-fallback {
+    object-fit: contain !important;
+    padding: 1rem !important;
+    background: #ffffff !important;
+}
