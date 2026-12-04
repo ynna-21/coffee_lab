@@ -73,11 +73,11 @@
           <p>Handcrafted drinks and treats loved by our customers.</p>
         </div>
         <div class="home-favorite-grid">
-          <article class="home-favorite-card"><img src="iced-drinks/caramel-macchiato.png" alt="Caramel Macchiato"><div class="favorite-info"><h3>Caramel Macchiato</h3><p>₱160.00</p><button onclick="navigateTo('guestView')">Add to Cart</button></div></article>
-          <article class="home-favorite-card"><img src="iced-drinks/matcha-latte.png" alt="Matcha Latte"><div class="favorite-info"><h3>Matcha Latte</h3><p>₱165.00</p><button onclick="navigateTo('guestView')">Add to Cart</button></div></article>
-          <article class="home-favorite-card"><img src="frappe/choco-fudge.png" alt="Chocolate Fudge Frappe"><div class="favorite-info"><h3>Choco Fudge Frappe</h3><p>₱175.00</p><button onclick="navigateTo('guestView')">Add to Cart</button></div></article>
-          <article class="home-favorite-card"><img src="iced-drinks/mocha-latte.png" alt="Mocha Latte"><div class="favorite-info"><h3>Mocha Latte</h3><p>₱150.00</p><button onclick="navigateTo('guestView')">Add to Cart</button></div></article>
-          <article class="home-favorite-card"><img src="snack-combos/01_flying_saucer_and_fries.png" alt="Flying Saucer and Fries"><div class="favorite-info"><h3>Flying Saucer &amp; Fries</h3><p>₱110.00</p><button onclick="navigateTo('guestView')">Add to Cart</button></div></article>
+          <article class="home-favorite-card"><img src="iced-drinks/caramel-macchiato.png" alt="Caramel Macchiato"><div class="favorite-info"><h3>Caramel Macchiato</h3><p>₱39.00</p><button onclick="navigateTo('guestView')">Add to Cart</button></div></article>
+          <article class="home-favorite-card"><img src="iced-drinks/matcha-latte.png" alt="Matcha Latte"><div class="favorite-info"><h3>Matcha Latte</h3><p>₱39.00</p><button onclick="navigateTo('guestView')">Add to Cart</button></div></article>
+          <article class="home-favorite-card"><img src="frappe/choco-fudge.png" alt="Chocolate Fudge Frappe"><div class="favorite-info"><h3>Choco Fudge Frappe</h3><p>₱39.00</p><button onclick="navigateTo('guestView')">Add to Cart</button></div></article>
+          <article class="home-favorite-card"><img src="iced-drinks/mocha-latte.png" alt="Mocha Latte"><div class="favorite-info"><h3>Mocha Latte</h3><p>₱39.00</p><button onclick="navigateTo('guestView')">Add to Cart</button></div></article>
+          <article class="home-favorite-card"><img src="snack-combos/01_flying_saucer_and_fries.png" alt="Flying Saucer and Fries"><div class="favorite-info"><h3>Flying Saucer &amp; Fries</h3><p>₱75.00</p><button onclick="navigateTo('guestView')">Add to Cart</button></div></article>
         </div>
       </section>
 
@@ -194,8 +194,8 @@
     <section id="aboutView" class="view-section">
       <div class="about-page-header">
         <span class="section-tag">About Coffee Lab</span>
-        <h1>Our Story, Our Space</h1>
-        <p>Discover the people, purpose, and place behind your favorite coffee moments.</p>
+        <h1>Our Story</h1>
+        <p>The Story Behind Coffee Lab</p>
       </div>
       <!-- About Us Detailed Section -->
       <div class="about-section" id="aboutSection">
@@ -203,13 +203,33 @@
           <div class="about-story-backdrop">
           <div class="about-story">
             <span class="section-tag">Our Story</span>
-            <h2>Born from a curiosity for what coffee can truly be.</h2>
+            <h2>Brewing Connections, One Cup at a Time.</h2>
             <p>
-              Founded in 2021 by a team of biochemists and champion baristas, <strong>The Coffee Lab</strong> began as a modest roasting workshop dedicated to decoding the flavor kinetics of coffee extraction.
+              <b>Coffee Lab</b> began with a simple idea: to create more than just a place to enjoy coffee. It was envisioned as a welcoming space where people could connect, share conversations, build relationships, and create meaningful experiences over a good cup of coffee.
             </p>
             <p>
-              We view roasting not just as a culinary craft, but as a discipline of thermodynamics and chemistry. By precisely tuning roasting temperatures across the drying, Maillard, and development phases, we reveal delicate floral top-notes, vibrant fruit acidity, and deep caramelized sweetness that industrial roasters burn away.
+             Originally established within the NextGen community, Coffee Lab grew into a familiar gathering place for students, teachers, employees, and coffee enthusiasts. What started as a coffee corner gradually became a community of people who shared not only their love for coffee but also their appreciation for good conversations and genuine connections.
+
             </p>
+           
+            <p>
+            Inspired by the creativity and science behind coffee-making, Coffee Lab embraced the idea of experimentation, quality, and continuous improvement. Every cup became an opportunity to explore flavors, discover new favorites, and deliver an enjoyable coffee experience.
+            </p>
+
+            <p>As the concept continued to grow, so did its vision. What began within the NextGen community has evolved into something bigger. Coffee Lab continues its journey beyond NextGen, bringing its passion for coffee, creativity, and meaningful connections to a wider community. While its beginnings will always be part of its story, its vision is to reach more people, create new experiences, and build connections one cup at a time.
+            </p>
+
+            <p>
+              Today, Coffee Lab carries forward the same spirit that inspired its beginnings: a passion for coffee, a love for conversations, and a belief that the simplest moments can create lasting connections.
+            </p>
+            <p>
+              
+              </p>
+              <b>More than coffee. More than a place. It's a community.</b>
+              <p>
+                <br>
+              <b>Coffee Lab – Brewing Connections, One Cup at a Time.</b>
+              </p>
             <div class="about-stats">
               <div class="stat-box">
                 <span class="stat-num">14+</span>
@@ -969,9 +989,13 @@
       <div class="admin-top-bar">
         <div>
           <h2>Executive Management Portal</h2>
-          <p>Oversee store operations, real-time sales revenue, reservations, and inventory.</p>
+          <p>Oversee store operations, real-time sales revenue, accounts database, and menu stock.</p>
+          <span class="db-status-badge" id="adminDbStatusBadge">DB: Initializing...</span>
         </div>
         <div class="admin-top-actions">
+          <button class="btn btn-outline btn-sm" onclick="exportDatabaseBackup()">Export DB JSON</button>
+          <button class="btn btn-outline btn-sm" onclick="triggerImportDatabaseBackup()">Import DB JSON</button>
+          <input type="file" id="dbImportFileInput" accept=".json,application/json" style="display:none;" onchange="handleImportDatabaseBackup(event)">
           <button class="btn btn-outline btn-sm" onclick="resetToSampleData()">Reset Demo Data</button>
           <button class="btn btn-outline btn-sm" onclick="exportSalesReportCSV()">Export Sales CSV</button>
           <button class="btn btn-outline btn-sm" onclick="exportInventoryReportCSV()">Export Inventory CSV</button>
@@ -981,7 +1005,7 @@
       </div>
 
       <!-- Admin Stat Cards -->
-      <div class="stats-grid">
+      <div class="stats-grid admin-stats-5">
         <div class="stat-card">
           <div class="stat-meta">
             <span class="stat-label">Total Revenue</span>
@@ -1008,32 +1032,51 @@
 
         <div class="stat-card">
           <div class="stat-meta">
-            <span class="stat-label">Menu Items in Catalog</span>
+            <span class="stat-label">Menu &amp; Stock</span>
             <span class="stat-value" id="adminActiveItemsCount">0</span>
             <span class="stat-trend" id="adminOutOfStockCount">0 Out of Stock</span>
           </div>
         </div>
+
+        <div class="stat-card">
+          <div class="stat-meta">
+            <span class="stat-label">Accounts Database</span>
+            <span class="stat-value" id="adminTotalAccountsCount">0</span>
+            <span class="stat-trend neutral" id="adminAccountsBreakdown">0 Customers &bull; 0 Staff</span>
+          </div>
+        </div>
       </div>
 
-      <!-- Admin Tabs: Menu Management, Full Audit Log & Reservations -->
+      <!-- Admin Tabs: Menu Management, Full Audit Log & Accounts Database -->
       <div class="admin-tabs-nav">
         <button class="admin-tab-btn active" id="btnAdminMenu" onclick="switchAdminTab('menu')">Menu & Stock Catalog</button>
         <button class="admin-tab-btn" id="btnAdminReservations" onclick="switchAdminTab('reservations')">All Reservations</button>
         <button class="admin-tab-btn" id="btnAdminOrders" onclick="switchAdminTab('orders')">Sales Audit</button>
-        <button class="admin-tab-btn" id="btnAdminStaff" onclick="switchAdminTab('staff')">Staff Directory</button>
+        <button class="admin-tab-btn" id="btnAdminStaff" onclick="switchAdminTab('staff')">Accounts Database</button>
       </div>
 
-      <!-- Admin Sub-tab: Menu CRUD -->
+      <!-- Admin Sub-tab: Menu CRUD & Stock -->
       <div id="adminMenuTab" class="admin-tab-content active">
         <div class="admin-table-controls">
           <input type="text" placeholder="Filter items by name or category..." oninput="filterAdminItems(this.value)">
-          <div class="filter-group">
+          <div class="filter-group" style="display:flex; gap:0.5rem; flex-wrap:wrap;">
             <select id="adminCategorySelectFilter" onchange="filterAdminCategory(this.value)">
               <option value="all">All Categories</option>
               <option value="Hot Coffee">Hot Coffee</option>
+              <option value="Iced Drinks">Iced Drinks</option>
+              <option value="Frappe">Frappe</option>
+              <option value="Fruit Soda">Fruit Soda</option>
+              <option value="Burgers">Burgers</option>
+              <option value="Snack Combos">Snack Combos</option>
               <option value="Cold Coffee">Cold Coffee</option>
               <option value="Teas & Lattes">Teas & Lattes</option>
               <option value="Pastries">Pastries</option>
+            </select>
+            <select id="adminStockStatusFilter" onchange="filterAdminStockStatus(this.value)" aria-label="Filter by stock status">
+              <option value="all">All Stock Levels</option>
+              <option value="in">In Stock</option>
+              <option value="low">Low Stock</option>
+              <option value="out">Out of Stock</option>
             </select>
           </div>
         </div>
@@ -1046,6 +1089,7 @@
                 <th>Category</th>
                 <th>Base Price</th>
                 <th>Calories</th>
+                <th>Stock Qty</th>
                 <th>Inventory Status</th>
                 <th>Actions</th>
               </tr>
@@ -1054,6 +1098,30 @@
               <!-- Rendered by JS -->
             </tbody>
           </table>
+        </div>
+
+        <div class="stock-logs-panel">
+          <div class="stock-logs-header">
+            <h3>Recent Menu Stock Activity</h3>
+            <small>Automatic order deductions &amp; manual restock history stored in database</small>
+          </div>
+          <div class="table-container">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>Menu Item</th>
+                  <th>Change</th>
+                  <th>Stock Level</th>
+                  <th>Reason</th>
+                  <th>Updated By</th>
+                </tr>
+              </thead>
+              <tbody id="adminStockLogsBody">
+                <!-- Rendered by JS -->
+              </tbody>
+            </table>
+          </div>
         </div>
       </div>
 
@@ -1114,38 +1182,40 @@
         </div>
       </div>
 
-      <!-- Admin Sub-tab: Staff Directory -->
+      <!-- Admin Sub-tab: Admin & Customer Accounts Database -->
       <div id="adminStaffTab" class="admin-tab-content">
-        <div class="staff-grid">
-          <div class="staff-card">
-            <div class="staff-avatar admin-avatar">AD</div>
-            <div class="staff-details">
-              <h4>System Administrator</h4>
-              <span class="role-badge badge-admin">Administrator</span>
-              <p>Full system privileges: Menu editing, price revisions, sales analytics, inventory override.</p>
-              <small class="text-muted">Username: <strong>admin</strong> (Active)</small>
-            </div>
+        <div class="accounts-db-toolbar">
+          <div class="accounts-db-summary" id="accountsDbSummary">
+            <!-- Rendered by JS -->
           </div>
+          <div class="accounts-db-actions">
+            <input type="text" placeholder="Search name, @username, email..." oninput="filterAdminAccounts(this.value)">
+            <select id="adminAccountRoleFilter" onchange="filterAdminAccountRole(this.value)" aria-label="Filter accounts by role">
+              <option value="all">All Roles</option>
+              <option value="member">Customers (Members)</option>
+              <option value="admin">Administrators</option>
+              <option value="cashier">Cashiers</option>
+            </select>
+            <button type="button" class="btn btn-primary btn-sm" onclick="openAddAccountModal()">+ Add Account</button>
+          </div>
+        </div>
 
-          <div class="staff-card">
-            <div class="staff-avatar cashier-avatar">CA</div>
-            <div class="staff-details">
-              <h4>Front-of-House Cashier</h4>
-              <span class="role-badge badge-cashier">Cashier</span>
-              <p>POS Terminal access, register checkout, kitchen display status updates, ticket reprint.</p>
-              <small class="text-muted">Username: <strong>cashier</strong> (Active)</small>
-            </div>
-          </div>
-
-          <div class="staff-card">
-            <div class="staff-avatar guest-avatar">GU</div>
-            <div class="staff-details">
-              <h4>Guest Customer</h4>
-              <span class="role-badge badge-guest">Guest</span>
-              <p>Public menu browsing, beverage customization, direct digital order submission.</p>
-              <small class="text-muted">Access: No credentials required</small>
-            </div>
-          </div>
+        <div class="table-container">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Account</th>
+                <th>Role</th>
+                <th>Email &amp; Contact</th>
+                <th>Profile / Loyalty</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="adminAccountsTableBody">
+              <!-- Rendered by JS -->
+            </tbody>
+          </table>
         </div>
       </div>
     </section>
@@ -1286,28 +1356,55 @@
               <label for="itemFormCategory">Category</label>
               <select id="itemFormCategory" required>
                 <option value="Hot Coffee">Hot Coffee</option>
+                <option value="Iced Drinks">Iced Drinks</option>
+                <option value="Frappe">Frappe</option>
+                <option value="Fruit Soda">Fruit Soda</option>
+                <option value="Burgers">Burgers</option>
+                <option value="Snack Combos">Snack Combos</option>
                 <option value="Cold Coffee">Cold Coffee</option>
                 <option value="Teas & Lattes">Teas & Lattes</option>
                 <option value="Pastries">Pastries</option>
               </select>
             </div>
             <div class="form-group">
-              <label for="itemFormPrice">Base Price (₱)</label>
-              <input type="number" id="itemFormPrice" step="0.05" min="0.5" required placeholder="5.50">
+              <label for="itemFormPrice">Base / 12 oz Price (₱)</label>
+              <input type="number" id="itemFormPrice" step="0.05" min="0.5" required placeholder="39.00">
             </div>
           </div>
 
           <div class="form-row">
             <div class="form-group">
+              <label for="itemFormPrice16oz">16 oz Price (₱, optional)</label>
+              <input type="number" id="itemFormPrice16oz" step="0.05" min="0" placeholder="59.00">
+            </div>
+            <div class="form-group">
               <label for="itemFormCalories">Calories</label>
               <input type="number" id="itemFormCalories" min="0" placeholder="180">
             </div>
+          </div>
+
+          <div class="form-row">
             <div class="form-group">
               <label for="itemFormStock">Availability</label>
               <select id="itemFormStock">
                 <option value="true">In Stock</option>
                 <option value="false">Out of Stock</option>
               </select>
+            </div>
+            <div class="form-group">
+              <label for="itemFormImage">Image Path (optional)</label>
+              <input type="text" id="itemFormImage" placeholder="e.g. hot-drinks/brewed-coffee.png">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="itemFormStockQty">Stock Quantity</label>
+              <input type="number" id="itemFormStockQty" min="0" step="1" required placeholder="25">
+            </div>
+            <div class="form-group">
+              <label for="itemFormLowThreshold">Low Stock Alert (&le;)</label>
+              <input type="number" id="itemFormLowThreshold" min="1" step="1" required placeholder="5">
             </div>
           </div>
 
@@ -1454,6 +1551,83 @@
     </div>
   </div>
 
+  <!-- Modal 7: Add / Edit Account (Admin & Customer Database) -->
+  <div class="modal-backdrop" id="accountModal" style="display: none;">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="accountModalTitle">Create Account</h3>
+        <button class="modal-close-btn" onclick="closeAccountModal()">&times;</button>
+      </div>
+      <form id="accountForm" onsubmit="handleSaveAccount(event)">
+        <div class="modal-body">
+          <input type="hidden" id="editAccountUsername">
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="accountFormName">Full Name</label>
+              <input type="text" id="accountFormName" required placeholder="e.g. Maria Santos">
+            </div>
+            <div class="form-group">
+              <label for="accountFormUsername">Username</label>
+              <input type="text" id="accountFormUsername" required placeholder="e.g. mariasantos">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="accountFormRole">Account Role</label>
+              <select id="accountFormRole" onchange="toggleAccountFormMemberFields()">
+                <option value="member">Customer (Member)</option>
+                <option value="cashier">Cashier</option>
+                <option value="admin">Administrator</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="accountFormStatus">Account Status</label>
+              <select id="accountFormStatus">
+                <option value="Active">Active</option>
+                <option value="Suspended">Suspended</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="accountFormEmail">Email Address</label>
+              <input type="email" id="accountFormEmail" placeholder="name@example.com">
+            </div>
+            <div class="form-group">
+              <label for="accountFormContact">Contact Number</label>
+              <input type="tel" id="accountFormContact" placeholder="+63 917 555 0199">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="accountFormPassword">Password</label>
+            <input type="password" id="accountFormPassword" placeholder="Minimum 4 characters" autocomplete="new-password">
+            <small class="form-hint" id="accountFormPasswordHint">Minimum 4 characters.</small>
+          </div>
+
+          <div id="accountMemberFields">
+            <div class="form-group">
+              <label for="accountFormPoints">Loyalty Points Balance</label>
+              <input type="number" id="accountFormPoints" min="0" step="1" value="100">
+            </div>
+            <div class="form-group">
+              <label for="accountFormAddress">Delivery Address</label>
+              <textarea id="accountFormAddress" rows="2" placeholder="Unit, Street, Barangay, City"></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" onclick="closeAccountModal()">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Account</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="db.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
