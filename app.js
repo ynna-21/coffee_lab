@@ -426,7 +426,8 @@ const DEFAULT_MENU_ITEMS = [
     calories: 300,
     description: 'Iced espresso blended with chocolate and milk.',
     inStock: true
-  },,
+  },
+  
   {
     id: 'item-39',
     name: 'Cheeseburger & Fries',
