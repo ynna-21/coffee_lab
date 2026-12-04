@@ -852,8 +852,13 @@ function initAuth() {
     navigateTo('cashierView');
   } else if (state.currentUser && state.currentUser.role === 'admin') {
     navigateTo('adminView');
+  } else if (
+    state.currentUser &&
+    (state.currentUser.role === 'member' || state.currentUser.role === 'guest')
+  ) {
+    navigateTo('guestView');
   } else {
-    navigateTo('homeAboutView');
+    navigateTo('authView');
   }
 
   updateAuthPill();
@@ -1080,7 +1085,7 @@ function logout() {
   state.currentUser = null;
   sessionStorage.removeItem(STORAGE_KEYS.USER);
   updateAuthPill();
-  navigateTo('homeAboutView');
+  navigateTo('authView');
   showToast('You have been logged out.', 'info');
 }
 
