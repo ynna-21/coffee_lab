@@ -1657,19 +1657,13 @@ function renderGuestMenu() {
       </div>
       <p class="item-desc">${item.description}</p>
       <div class="menu-card-bottom">
-        <div>
-          <span class="item-price">₱${item.price.toFixed(2)}</span>
-          ${item.calories ? `<span class="item-cal"> &bull; ${item.calories} kcal</span>` : ''}
-        </div>
-        <button class="btn btn-primary btn-sm"
-          onclick="openCustomizerModal('${item.id}', 'guest')"
-          ${!item.inStock ? 'disabled' : ''}>
-          ${item.category === 'Pastries' ? 'Add Item' : 'Customize'}
-        </button>
-      </div>
-    </div>
-  `).join('');
-}
+  <span class="item-price">₱${item.price.toFixed(2)}</span>
+  <button class="btn btn-primary btn-sm"
+    onclick="openCustomizerModal('${item.id}', 'guest')"
+    ${!item.inStock ? 'disabled' : ''}>
+    ${item.category === 'Pastries' ? 'Add Item' : 'Customize'}
+  </button>
+</div>
 
 // Guest Cart Logic
 function addGuestCartItem(cartItem) {
