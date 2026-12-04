@@ -1155,8 +1155,18 @@ function updateAuthPill() {
 
 function updateRoleNav() {
   const roleNav = document.getElementById('roleNav');
-  roleNav.classList.remove('admin-only-nav');
   if (!roleNav) return;
+
+  const authPill = document.getElementById('authPillContainer');
+  const isAuthLanding = state.currentView === 'authView';
+
+  // Hide navigation and header buttons on the login landing page.
+  roleNav.style.display = isAuthLanding ? 'none' : '';
+  if (authPill) {
+    authPill.style.display = isAuthLanding ? 'none' : '';
+  }
+
+  roleNav.classList.remove('admin-only-nav');
 
   const cartCount = state.guestCart ? state.guestCart.reduce((sum, i) => sum + i.qty, 0) : 0;
   const cartLabel = cartCount === 0 ? 'Open cart — empty' : `Open cart — ${cartCount} item${cartCount === 1 ? '' : 's'}`;
