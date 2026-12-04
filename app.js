@@ -58,7 +58,7 @@ const DEFAULT_MENU_ITEMS = [
     name: 'Brewed Coffee',
     category: 'Hot Coffee',
     image: 'hot-drinks/brewed-coffee.png',
-    price: 5.25,
+    price: 39.00,
     calories: 5,
     description: 'Freshly brewed coffee with a smooth, balanced flavor.',
     inStock: true
