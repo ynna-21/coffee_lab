@@ -1096,20 +1096,21 @@ function updateAuthPill() {
   if (!state.currentUser) {
     authPill.innerHTML = `
       ${buildHeaderSearchControl()}
-      <button class="btn btn-primary btn-sm" onclick="navigateTo('authView')">
-        Sign In / Join &rarr;
+       <button class="btn btn-primary btn-sm" onclick="navigateTo('authView')">
+        Join Us! &rarr;
       </button>
     `;
   } else if (state.currentUser.role === 'guest') {
-    authPill.innerHTML = `
-      ${buildHeaderSearchControl()}
-      <span class="auth-badge badge-guest">
-        <span>Guest User</span>
-      </span>
-      <button class="btn-switch-role" onclick="logout()">Exit</button>
-      <button class="btn btn-primary btn-sm" onclick="navigateTo('authView')">
-        Sign In / Join &rarr;
-      </button>
+    // GUEST LOGGED IN:
+    // Guests can browse the menu and use their cart.
+    // My Orders is reserved for registered members.
+    roleNav.innerHTML = `
+      <button class="nav-link ${state.currentView === 'homeAboutView' ? 'active' : ''}" onclick="navigateTo('homeAboutView')">Home</button>
+      <button class="nav-link ${state.currentView === 'aboutView' ? 'active' : ''}" onclick="navigateTo('aboutView')">About</button>
+      <button class="nav-link ${reservationNavActive ? 'active' : ''}" onclick="scrollToReservation()">Reservations</button>
+      <button class="nav-link ${(state.currentView === 'guestView' && state.guestSubView === 'menu') ? 'active' : ''}" onclick="navigateTo('guestView'); switchGuestSubView('menu');">Menu</button>
+    `;
+    if (guestSubNav) guestSubNav.style.display = 'flex';
     `;
   } else if (state.currentUser.role === 'member') {
     const points = (state.currentUser.loyalty && state.currentUser.loyalty.points) || 0;
