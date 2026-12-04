@@ -1646,10 +1646,10 @@ function renderGuestMenu() {
        </div>`
     : '';
 
-  container.innerHTML = activeSearchBanner + categoryHeading + filtered.map(item => `
+    container.innerHTML = activeSearchBanner + categoryHeading + filtered.map(item => `
     <div class="menu-card ${item.inStock ? '' : 'out-of-stock'}">
       ${!item.inStock ? '<span class="out-of-stock-pill">Sold Out</span>' : ''}
-      ${item.image ? `<div class="menu-card-image-wrap"><img class="menu-card-image" src="./${item.image}" alt="${item.name}" loading="lazy" onerror="this.onerror=null;this.src='./coffee-lab-logo.jpg';this.classList.add('image-fallback');" ></div>` : ''}
+      ${item.image ? `<div class="menu-card-image-wrap"><img class="menu-card-image" src="./${item.image}" alt="${item.name}" loading="lazy" onerror="this.onerror=null;this.src='./coffee-lab-logo.jpg';this.classList.add('image-fallback');"></div>` : ''}
       <div class="menu-card-top">
         <div class="item-meta">
           <span class="item-category-tag">${item.category}</span>
@@ -1658,13 +1658,16 @@ function renderGuestMenu() {
       </div>
       <p class="item-desc">${item.description}</p>
       <div class="menu-card-bottom">
-  <span class="item-price">₱${item.price.toFixed(2)}</span>
-  <button class="btn btn-primary btn-sm"
-    onclick="openCustomizerModal('${item.id}', 'guest')"
-    ${!item.inStock ? 'disabled' : ''}>
-    ${item.category === 'Pastries' ? 'Add Item' : 'Customize'}
-  </button>
-</div>
+        <span class="item-price">₱${item.price.toFixed(2)}</span>
+        <button class="btn btn-primary btn-sm"
+          onclick="openCustomizerModal('${item.id}', 'guest')"
+          ${!item.inStock ? 'disabled' : ''}>
+          ${item.category === 'Pastries' ? 'Add Item' : 'Customize'}
+        </button>
+      </div>
+    </div>
+  `).join('');
+}
 
 // Guest Cart Logic
 function addGuestCartItem(cartItem) {
