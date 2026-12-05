@@ -5812,3 +5812,19 @@ body {
   justify-content: center;
   flex-wrap: wrap;
 }
+/* Improve spacing on the My Addresses page */
+.addresses-page-container {
+  width: 100% !important;
+  max-width: none !important;
+  box-sizing: border-box;
+  padding: 0 clamp(28px, 4vw, 64px);
+  margin: 40px auto;
+}
+
+.addresses-page-header {
+  margin-bottom: 30px;
+}
+
+.address-back-button {
+  margin-top: 12px;
+}
