@@ -2932,6 +2932,7 @@ function renderCustomerProfile() {
 
   // Points Activity History
   renderPointsHistory(u.loyalty.history || []);
+  setProfileEditMode(false);
 }
 
 function renderRewardsCatalog(currentPoints) {
@@ -3115,6 +3116,43 @@ function cancelProfileEditing() {
 
   showToast('Profile changes cancelled.', 'info');
 }
+
+function setProfileEditMode(isEditing) {
+  const form = document.getElementById('customerProfileForm');
+  if (!form) return;
+
+  const editableFields = [
+    'profileName',
+    'profileEmail',
+    'profileContact',
+    'profileDeliveryAddress'
+  ];
+
+  editableFields.forEach(id => {
+    const field = document.getElementById(id);
+    if (field) field.readOnly = !isEditing;
+  });
+
+  // Username must remain read-only.
+  const username = document.getElementById('profileUsername');
+  if (username) username.readOnly = true;
+
+  form.classList.toggle('profile-view-mode', !isEditing);
+
+  const editBtn = document.getElementById('editProfileBtn');
+  const saveBtn = document.getElementById('saveProfileBtn');
+  const cancelBtn = document.getElementById('cancelProfileBtn');
+
+  if (editBtn) editBtn.hidden = isEditing;
+  if (saveBtn) saveBtn.hidden = !isEditing;
+  if (cancelBtn) cancelBtn.hidden = !isEditing;
+}
+
+function cancelProfileEditing() {
+  renderCustomerProfile();
+  showToast('Profile changes cancelled.', 'info');
+}
+
 function handleProfileUpdate(e) {
   e.preventDefault();
   if (!state.currentUser) return;
