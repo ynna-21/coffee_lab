@@ -1276,6 +1276,11 @@ function updateAuthPill() {
           </button>
 
           <button type="button"
+            onclick="openMemberBookings(); closeAccountDropdown();">
+            My Bookings &amp; Tickets
+          </button>
+
+          <button type="button"
             onclick="navigateTo('guestView'); switchGuestSubView('orders'); closeAccountDropdown();">
             My Orders &amp; Receipts
           </button>
