@@ -771,7 +771,8 @@ function navigateTo(viewId) {
     else if (state.currentUser.role === 'cashier') viewId = 'cashierView';
   }
 
-  state.currentView = viewId;
+  state.currentView = viewId; 
+  sessionStorage.setItem('coffeeLabLastView', viewId); sessionStorage.setItem('coffeeLabGuestSubView', state.guestSubView);
   reservationNavActive = false;
 
   document.querySelectorAll('.view-section').forEach(sec =>
@@ -828,6 +829,7 @@ function scrollToAbout() {
 // 3. AUTHENTICATION (CUSTOMER PORTAL & ROLE SWITCHER)
 // ============================================================================
 
+
 function initAuth() {
   const resDateInput = document.getElementById('resDate');
 
@@ -836,11 +838,46 @@ function initAuth() {
     resDateInput.min = new Date().toISOString().split('T')[0];
   }
 
-  // Always start at the login page after reloading.
-  state.currentUser = null;
-  sessionStorage.removeItem(STORAGE_KEYS.USER);
+  // Restore the previously signed-in user.
+  let savedUser = null;
 
-  navigateTo('authView');
+  try {
+    const storedUser = sessionStorage.getItem(STORAGE_KEYS.USER);
+    savedUser = storedUser ? JSON.parse(storedUser) : null;
+  } catch (error) {
+    savedUser = null;
+    sessionStorage.removeItem(STORAGE_KEYS.USER);
+  }
+
+  state.currentUser = savedUser;
+
+  // Restore the previous page.
+  const savedView = sessionStorage.getItem('coffeeLabLastView');
+  const savedGuestSubView = sessionStorage.getItem('coffeeLabGuestSubView');
+
+  if (savedGuestSubView) {
+    state.guestSubView = savedGuestSubView;
+  }
+
+  let destination = 'authView';
+
+  if (state.currentUser) {
+    if (state.currentUser.role === 'admin') {
+      destination = 'adminView';
+    } else if (state.currentUser.role === 'cashier') {
+      destination = 'cashierView';
+    } else if (
+      savedView &&
+      document.getElementById(savedView) &&
+      !['authView', 'adminView', 'cashierView'].includes(savedView)
+    ) {
+      destination = savedView;
+    } else {
+      destination = 'guestView';
+    }
+  }
+
+  navigateTo(destination);
   updateAuthPill();
 }
 
