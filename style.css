@@ -5398,32 +5398,26 @@ body {
 
 #customerProfileForm.profile-view-mode input,
 #customerProfileForm.profile-view-mode textarea {
-  background: rgba(255, 255, 255, 0.58);
-  border: 1px solid transparent;
-  box-shadow: none;
-  color: var(--espresso-dark);
-  cursor: default;
-  resize: none;
-  outline: none;
-  pointer-events: none;
-}
-
-#customerProfileForm.profile-view-mode textarea {
-  min-height: 90px;
+  background: #f8f0e5 !important;
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  color: var(--espresso-dark) !important;
+  cursor: default !important;
+  outline: none !important;
+  resize: none !important;
+  pointer-events: none !important;
 }
 
 #customerProfileForm.profile-view-mode input:focus,
 #customerProfileForm.profile-view-mode textarea:focus {
-  border-color: transparent;
-  box-shadow: none;
+  border-color: transparent !important;
+  box-shadow: none !important;
 }
 
-/* Keep the username visibly non-editable */
-#profileUsername {
-  background: rgba(255, 255, 255, 0.58);
+#customerProfileForm.profile-view-mode #profileUsername {
+  background: #f8f0e5 !important;
 }
 
-/* Action buttons */
 .profile-form-actions {
   display: flex;
   flex-wrap: wrap;
