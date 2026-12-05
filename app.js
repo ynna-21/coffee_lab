@@ -2191,16 +2191,19 @@ function renderGuestMenu() {
       <div class="menu-card-bottom">
         <span class="item-price">₱${item.price.toFixed(2)}</span>
 
-      <button class="btn btn-primary btn-sm"
-        onclick="${
-          item.category === 'Hot Coffee' || item.category === 'Pastries'
-            ? `addGuestMenuItem('${item.id}')`
-            : `openCustomizerModal('${item.id}', 'guest')`
-        }"
-        ${!item.inStock ? 'disabled' : ''}>
-        ${item.category === 'Hot Coffee' ? 'Add to Tray' :
-          item.category === 'Pastries' ? 'Add Item' : 'Customize'}
-      </button>
+     <button class="btn btn-primary btn-sm"
+  onclick="${
+    item.sizePrices && item.sizePrices['12oz'] != null && item.sizePrices['16oz'] != null
+      ? `openCustomizerModal('${item.id}', 'guest')`
+      : `addGuestMenuItem('${item.id}')`
+  }"
+  ${!item.inStock ? 'disabled' : ''}>
+  ${
+    item.sizePrices && item.sizePrices['12oz'] != null && item.sizePrices['16oz'] != null
+      ? 'Choose Size'
+      : 'Add to Tray'
+  }
+</button>
       </div>
     </div>
   `).join('');
@@ -3309,20 +3312,25 @@ function handlePosItemClick(itemId) {
 
   if (!item || !item.inStock) return;
 
-  if (item.category === 'Hot Coffee' || item.category === 'Pastries') {
-    addPosTicketItem({
-      id: item.id,
-      name: item.name,
-      size: 'Standard',
-      price: Number(item.price) || 0,
-      qty: 1,
-      mods: ''
-    });
-
+  // Only drinks with sizePrices open the size selector.
+  if (
+    item.sizePrices &&
+    item.sizePrices['12oz'] != null &&
+    item.sizePrices['16oz'] != null
+  ) {
+    openCustomizerModal(itemId, 'cashier');
     return;
   }
 
-  openCustomizerModal(itemId, 'cashier');
+  // Fixed-price products are added directly.
+  addPosTicketItem({
+    id: item.id,
+    name: item.name,
+    size: 'Standard',
+    price: Number(item.price) || 0,
+    qty: 1,
+    mods: ''
+  });
 }
 
 function addPosTicketItem(item) {
@@ -3965,84 +3973,81 @@ let activeCallerRole = 'guest';
 
 function openCustomizerModal(itemId, callerRole) {
   activeCallerRole = callerRole;
+
   const menu = getStoredMenu();
   const item = menu.find(i => i.id === itemId);
-  if (!item) return;
+
+  if (!item || !item.inStock) return;
+
+  // Only products with both sizes can use the size selector.
+  if (
+    !item.sizePrices ||
+    item.sizePrices['12oz'] == null ||
+    item.sizePrices['16oz'] == null
+  ) {
+    if (callerRole === 'guest') {
+      addGuestMenuItem(itemId);
+    } else {
+      addPosTicketItem({
+        id: item.id,
+        name: item.name,
+        size: 'Standard',
+        price: Number(item.price) || 0,
+        qty: 1,
+        mods: ''
+      });
+    }
+
+    return;
+  }
 
   state.activeModalItem = item;
+
   state.customizerConfig = {
-    size: 'Medium',
-    sizeExtra: 0.50,
-    milk: 'Whole Milk',
-    milkExtra: 0,
-    sweetness: '100%',
-    addons: []
+    size: '12oz'
   };
 
-  document.getElementById('customizerItemName').textContent = `Customize: ${item.name}`;
+  document.getElementById('customizerItemName').textContent =
+    `Select Size: ${item.name}`;
 
   const body = document.getElementById('customizerBody');
+
   body.innerHTML = `
-    <!-- Size Selector -->
     <div class="customizer-section">
       <h5>Select Cup Size</h5>
-      <div class="pill-selector">
-        <button type="button" class="pill-option" onclick="selectCustomizerSize('Small', 0, this)">Small (8oz)</button>
-        <button type="button" class="pill-option active" onclick="selectCustomizerSize('Medium', 0.50, this)">Medium (12oz) +₱0.50</button>
-        <button type="button" class="pill-option" onclick="selectCustomizerSize('Large', 1.00, this)">Large (16oz) +₱1.00</button>
-      </div>
-    </div>
 
-    <!-- Milk Options -->
-    <div class="customizer-section">
-      <h5>Milk & Dairy Alternatives</h5>
       <div class="pill-selector">
-        <button type="button" class="pill-option active" onclick="selectCustomizerMilk('Whole Milk', 0, this)">Whole Milk</button>
-        <button type="button" class="pill-option" onclick="selectCustomizerMilk('Oat Milk', 0.65, this)">Oat Milk (+₱0.65)</button>
-        <button type="button" class="pill-option" onclick="selectCustomizerMilk('Almond Milk', 0.65, this)">Almond Milk (+₱0.65)</button>
-        <button type="button" class="pill-option" onclick="selectCustomizerMilk('Skim Milk', 0, this)">Skim Milk</button>
-      </div>
-    </div>
+        <button
+          type="button"
+          class="pill-option active"
+          onclick="selectCustomizerSize('12oz', this)">
+          12oz - ₱${Number(item.sizePrices['12oz']).toFixed(2)}
+        </button>
 
-    <!-- Sweetness Level -->
-    <div class="customizer-section">
-      <h5>Sweetness Level</h5>
-      <div class="pill-selector">
-        <button type="button" class="pill-option" onclick="selectCustomizerSweetness('Unsweetened (0%)', this)">0%</button>
-        <button type="button" class="pill-option" onclick="selectCustomizerSweetness('Light (50%)', this)">50%</button>
-        <button type="button" class="pill-option active" onclick="selectCustomizerSweetness('Regular (100%)', this)">100%</button>
-        <button type="button" class="pill-option" onclick="selectCustomizerSweetness('Extra Sweet (150%)', this)">150%</button>
-      </div>
-    </div>
-
-    <!-- Addons -->
-    <div class="customizer-section">
-      <h5>Flavor & Espresso Enhancements</h5>
-      <div class="addons-list">
-        <label class="addon-checkbox-label">
-          <span><input type="checkbox" onchange="toggleCustomizerAddon('Extra Espresso Shot', 0.95, this.checked)"> Extra Espresso Shot</span>
-          <strong>+₱0.95</strong>
-        </label>
-        <label class="addon-checkbox-label">
-          <span><input type="checkbox" onchange="toggleCustomizerAddon('Vanilla Bean Drizzle', 0.50, this.checked)"> Vanilla Bean Drizzle</span>
-          <strong>+₱0.50</strong>
-        </label>
-        <label class="addon-checkbox-label">
-          <span><input type="checkbox" onchange="toggleCustomizerAddon('Salted Caramel Cold Foam', 1.00, this.checked)"> Salted Caramel Cold Foam</strong>
-        </label>
+        <button
+          type="button"
+          class="pill-option"
+          onclick="selectCustomizerSize('16oz', this)">
+          16oz - ₱${Number(item.sizePrices['16oz']).toFixed(2)}
+        </button>
       </div>
     </div>
   `;
 
   updateCustomizerTotal();
+
   document.getElementById('customizerModal').style.display = 'flex';
 }
 
-function selectCustomizerSize(size, extra, el) {
+function selectCustomizerSize(size, el) {
   state.customizerConfig.size = size;
-  state.customizerConfig.sizeExtra = extra;
-  el.parentElement.querySelectorAll('.pill-option').forEach(p => p.classList.remove('active'));
+
+  el.parentElement.querySelectorAll('.pill-option').forEach(button => {
+    button.classList.remove('active');
+  });
+
   el.classList.add('active');
+
   updateCustomizerTotal();
 }
 
@@ -4071,10 +4076,15 @@ function toggleCustomizerAddon(name, price, isChecked) {
 
 function updateCustomizerTotal() {
   if (!state.activeModalItem) return;
-  const base = state.activeModalItem.price;
-  const addonsTotal = state.customizerConfig.addons.reduce((s, a) => s + a.price, 0);
-  const total = base + state.customizerConfig.sizeExtra + state.customizerConfig.milkExtra + addonsTotal;
-  document.getElementById('customizerTotalDisplay').textContent = `₱${total.toFixed(2)}`;
+
+  const selectedSize = state.customizerConfig.size;
+
+  const total = Number(
+    state.activeModalItem.sizePrices[selectedSize]
+  ) || 0;
+
+  document.getElementById('customizerTotalDisplay').textContent =
+    `₱${total.toFixed(2)}`;
 }
 
 function closeCustomizerModal() {
@@ -4085,30 +4095,30 @@ function closeCustomizerModal() {
 function confirmCustomizerItem() {
   if (!state.activeModalItem) return;
 
-  const base = state.activeModalItem.price;
-  const addonsTotal = state.customizerConfig.addons.reduce((s, a) => s + a.price, 0);
-  const itemUnitPrice = base + state.customizerConfig.sizeExtra + state.customizerConfig.milkExtra + addonsTotal;
+  const selectedSize = state.customizerConfig.size;
 
-  const modsList = [
-    state.customizerConfig.milk,
-    state.customizerConfig.sweetness,
-    ...state.customizerConfig.addons.map(a => a.name)
-  ].filter(Boolean).join(', ');
+  const itemUnitPrice = Number(
+    state.activeModalItem.sizePrices[selectedSize]
+  ) || 0;
 
   const customizedCartItem = {
     id: state.activeModalItem.id,
     name: state.activeModalItem.name,
-    size: state.customizerConfig.size,
+    size: selectedSize,
     price: itemUnitPrice,
     qty: 1,
-    mods: modsList
+    mods: ''
   };
 
   if (activeCallerRole === 'guest') {
     addGuestCartItem(customizedCartItem);
   } else {
     addPosTicketItem(customizedCartItem);
-    showToast('Added ' + state.activeModalItem.name + ' to ticket.', 'success');
+
+    showToast(
+      'Added ' + state.activeModalItem.name + ' to ticket.',
+      'success'
+    );
   }
 
   closeCustomizerModal();
