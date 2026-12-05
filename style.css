@@ -5828,3 +5828,23 @@ body {
 .address-back-button {
   margin-top: 12px;
 }
+/* Center the About page story content */
+#aboutView .about-story {
+  width: 100%;
+  max-width: 900px;
+  margin-left: auto;
+  margin-right: auto;
+  text-align: center;
+  align-items: center;
+}
+
+#aboutView .about-story h2,
+#aboutView .about-story p {
+  width: 100%;
+  text-align: center;
+}
+
+#aboutView .about-story .about-stats {
+  justify-content: center;
+  width: 100%;
+}
