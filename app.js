@@ -2932,6 +2932,8 @@ function renderCustomerProfile() {
 
   // Points Activity History
   renderPointsHistory(u.loyalty.history || []);
+
+  //Open profile in read-only mode.
   setProfileEditMode(false);
 }
 
