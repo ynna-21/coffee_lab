@@ -5695,3 +5695,57 @@ body {
     padding: 18px;
   }
 }
+/* FIX: Keep the account dropdown below Hi, Jordan */
+
+#authPillContainer .customer-account-menu-wrap {
+  position: relative !important;
+  display: inline-flex !important;
+  align-items: center;
+}
+
+#authPillContainer #customerAccountDropdown {
+  position: absolute !important;
+  top: calc(100% + 10px) !important;
+  right: 0 !important;
+  left: auto !important;
+  z-index: 9999 !important;
+
+  display: block !important;
+  width: 230px !important;
+  min-width: 230px !important;
+
+  padding: 8px !important;
+  background: #fff8ef !important;
+  border: 1px solid rgba(117, 70, 39, .2) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 10px 28px rgba(20, 10, 5, .24) !important;
+}
+
+#authPillContainer #customerAccountDropdown[hidden] {
+  display: none !important;
+}
+
+#authPillContainer #customerAccountDropdown button {
+  display: block !important;
+  width: 100% !important;
+  text-align: left !important;
+  padding: 11px 13px !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+  color: #392316 !important;
+  font-size: .92rem !important;
+  cursor: pointer;
+}
+
+#authPillContainer #customerAccountDropdown button:hover {
+  background: #f0dfcc !important;
+}
+
+#authPillContainer #customerAccountDropdown .account-signout-option {
+  margin-top: 5px !important;
+  border-top: 1px solid #e6d5c3 !important;
+  color: #9b461e !important;
+  font-weight: 600 !important;
+}
