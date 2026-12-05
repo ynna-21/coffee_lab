@@ -1368,7 +1368,7 @@ function updateRoleNav() {
   if (!roleNav) return;
 
   const authPill = document.getElementById('authPillContainer');
-  const isAuthLanding = state.currentView === 'authView';
+  const isAuthLanding = false;
 
   // Hide navigation and header buttons on the login landing page.
   roleNav.style.display = isAuthLanding ? 'none' : '';
