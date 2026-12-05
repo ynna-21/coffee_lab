@@ -1271,7 +1271,7 @@ function updateAuthPill() {
 
         <div class="customer-account-dropdown" id="customerAccountDropdown" hidden>
           <button type="button"
-            onclick="navigateTo('customerProfileView'); closeAccountDropdown();">
+            onclick="openMemberProfile(); closeAccountDropdown();"
             My Profile
           </button>
 
@@ -1701,6 +1701,43 @@ function handleReservationSubmit(e) {
   renderAdminReservationsTable();
   renderAdminStats();
 }
+
+
+function openMemberBookings() {
+  if (!state.currentUser || state.currentUser.role !== 'member') return;
+
+  navigateTo('customerProfileView');
+
+  const profileContent = document.getElementById('memberProfileContent');
+  const bookingsSection = document.getElementById('memberBookingsSection');
+
+  if (!profileContent || !bookingsSection) return;
+
+  profileContent.querySelector('.profile-header-banner').style.display = 'none';
+  profileContent.querySelector('.profile-grid').style.display = 'none';
+
+  bookingsSection.style.display = 'block';
+
+  renderMyReservations();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function openMemberProfile() {
+  navigateTo('customerProfileView');
+
+  const profileContent = document.getElementById('memberProfileContent');
+  const bookingsSection = document.getElementById('memberBookingsSection');
+
+  if (!profileContent || !bookingsSection) return;
+
+  profileContent.querySelector('.profile-header-banner').style.display = '';
+  profileContent.querySelector('.profile-grid').style.display = '';
+
+  bookingsSection.style.display = 'none';
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
 
 function renderMyReservations() {
   const container = document.getElementById('myReservationsList');
