@@ -5463,3 +5463,7 @@ body {
   background-color: #ead0ad !important;
   cursor: not-allowed !important;
 }
+/* Profile buttons - respect hidden state */
+#customerProfileForm .profile-form-actions button[hidden] {
+  display: none !important;
+}
