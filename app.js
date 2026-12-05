@@ -3075,7 +3075,46 @@ function renderPointsHistory(history) {
     `;
   }).join('');
 }
+function setProfileEditMode(isEditing) {
+  const form = document.getElementById('customerProfileForm');
 
+  if (!form) return;
+
+  const editableFields = [
+    'profileName',
+    'profileEmail',
+    'profileContact',
+    'profileDeliveryAddress'
+  ];
+
+  editableFields.forEach(id => {
+    const field = document.getElementById(id);
+
+    if (field) {
+      field.readOnly = !isEditing;
+    }
+  });
+
+  // Username is always read-only.
+  const username = document.getElementById('profileUsername');
+
+  if (username) {
+    username.readOnly = true;
+  }
+
+  form.classList.toggle('profile-view-mode', !isEditing);
+
+  document.getElementById('editProfileBtn').hidden = isEditing;
+  document.getElementById('saveProfileBtn').hidden = !isEditing;
+  document.getElementById('cancelProfileBtn').hidden = !isEditing;
+}
+
+function cancelProfileEditing() {
+  // Reload the saved account information.
+  renderCustomerProfile();
+
+  showToast('Profile changes cancelled.', 'info');
+}
 function handleProfileUpdate(e) {
   e.preventDefault();
   if (!state.currentUser) return;
