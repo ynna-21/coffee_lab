@@ -1269,28 +1269,44 @@ function updateAuthPill() {
           </svg>
         </button>
 
-        <div class="customer-account-dropdown" id="customerAccountDropdown" hidden>
+        
+        <button type="button"
+          onclick="openMemberProfile(); closeAccountDropdown();">
+          My Profile
+        </button>
+      
+        <button type="button"
+          onclick="openMemberBookings(); closeAccountDropdown();">
+          My Bookings &amp; Tickets
+        </button>
+      
+        <button type="button"
+          onclick="navigateTo('guestView'); switchGuestSubView('orders'); closeAccountDropdown();">
+          My Orders &amp; Receipts
+        </button>
+      
+        <div class="account-dropdown-divider"></div>
+      
+        <button type="button"
+          class="account-settings-toggle"
+          onclick="toggleAccountSettings(event)"
+          aria-expanded="false">
+          Settings
+          <span id="accountSettingsChevron">⌄</span>
+        </button>
+      
+        <div id="accountSettingsSubmenu" class="account-settings-submenu" hidden>
           <button type="button"
-            onclick="openMemberProfile(); closeAccountDropdown();"
-            My Profile
-          </button>
-
-          <button type="button"
-            onclick="openMemberBookings(); closeAccountDropdown();">
-            My Bookings &amp; Tickets
-          </button>
-
-          <button type="button"
-            onclick="navigateTo('guestView'); switchGuestSubView('orders'); closeAccountDropdown();">
-            My Orders &amp; Receipts
-          </button>
-
-          <button type="button"
-            class="account-signout-option"
-            onclick="logout()">
-            Sign Out
+            onclick="openMyAddresses(); closeAccountDropdown();">
+            My Addresses
           </button>
         </div>
+      
+        <button type="button"
+          class="account-signout-option"
+          onclick="logout()">
+          Sign Out
+        </button>
       </div>
 
       <button class="nav-link cart-icon-button ${
