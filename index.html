@@ -710,6 +710,102 @@
     <!-- ============================================== -->
     <!-- VIEW 3: GUEST VIEW (Menu, Customizer, Cart)   -->
     <!-- ============================================== -->
+
+    <!-- MY ADDRESSES PAGE -->
+<section id="customerAddressesView" class="view-section">
+  <div class="addresses-page-container">
+
+    <div class="addresses-page-header">
+      <div>
+        <span class="section-tag">ACCOUNT SETTINGS</span>
+        <h1>My Addresses</h1>
+        <p>Manage your saved delivery addresses.</p>
+      </div>
+
+      <button class="btn btn-primary"
+        type="button"
+        onclick="showAddressForm()">
+        + Add New Address
+      </button>
+    </div>
+
+    <div class="addresses-content-card">
+      <div class="addresses-card-heading">
+        <h3>Saved Addresses</h3>
+        <span id="savedAddressCount">0 addresses</span>
+      </div>
+
+      <div id="savedAddressesList">
+        <div class="addresses-empty-state">
+          <h3>No saved addresses yet</h3>
+          <p>Add an address to make your next delivery easier.</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="addressFormContainer" class="address-form-card" hidden>
+      <h3 id="addressFormTitle">Add New Address</h3>
+
+      <form id="customerAddressForm" onsubmit="saveCustomerAddress(event)">
+        <input type="hidden" id="addressEditId">
+
+        <div class="address-form-grid">
+          <div class="form-group">
+            <label for="addressLabel">Address Label</label>
+            <input id="addressLabel" type="text"
+              placeholder="e.g. Home, Office" required>
+          </div>
+
+          <div class="form-group">
+            <label for="addressRecipient">Recipient Name</label>
+            <input id="addressRecipient" type="text"
+              placeholder="Full name" required>
+          </div>
+
+          <div class="form-group">
+            <label for="addressContact">Contact Number</label>
+            <input id="addressContact" type="tel"
+              placeholder="09XXXXXXXXX" required>
+          </div>
+
+          <div class="form-group address-full-width">
+            <label for="addressDetails">Complete Address</label>
+            <textarea id="addressDetails" rows="3"
+              placeholder="House/Unit, Street, Barangay, City, Province, ZIP Code"
+              required></textarea>
+          </div>
+
+          <div class="form-group address-full-width">
+            <label for="addressInstructions">Delivery Instructions (Optional)</label>
+            <textarea id="addressInstructions" rows="2"
+              placeholder="Landmarks, gate instructions, etc."></textarea>
+          </div>
+        </div>
+
+        <label class="address-default-checkbox">
+          <input type="checkbox" id="addressIsDefault">
+          Set as my default delivery address
+        </label>
+
+        <div class="address-form-actions">
+          <button type="button" class="btn btn-secondary"
+            onclick="hideAddressForm()">Cancel</button>
+
+          <button type="submit" class="btn btn-primary">
+            Save Address
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <button type="button" class="btn btn-outline address-back-button"
+      onclick="openMemberProfile()">
+      ← Back to My Profile
+    </button>
+
+  </div>
+</section>
+    
     <section id="guestView" class="view-section">
 
       <!-- Guest Sub-View: Order Menu -->
