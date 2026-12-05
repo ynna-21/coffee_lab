@@ -949,10 +949,6 @@ function handleSignupSubmit(e) {
     ? document.getElementById('signupContact').value.trim()
     : '';
 
-  const deliveryAddress = document.getElementById('signupDeliveryAddress')
-    ? document.getElementById('signupDeliveryAddress').value.trim()
-    : '';
-
   const password = document.getElementById('signupPassword').value.trim();
 
   if (password.length < 4) {
@@ -975,9 +971,8 @@ function handleSignupSubmit(e) {
     name: fullName,
     role: 'member',
     email,
-    contact: contact || '+63 917 555 0192',
-    deliveryAddress: deliveryAddress ||
-      '972 LNC Bldg., Maharlika Highway, Banga 1st, Plaridel, Bulacan 3004',
+    contact: contact,
+    deliveryAddress: '',
 
     loyalty: {
       points: 100,
@@ -1008,7 +1003,6 @@ function handleSignupSubmit(e) {
 
   setCurrentUser(newAccount);
 }
-
 function quickLogin(role) {
   const accounts = getStoredAccounts();
 
