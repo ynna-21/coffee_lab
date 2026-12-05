@@ -3151,6 +3151,8 @@ function handleProfileUpdate(e) {
   showToast('Customer profile & delivery address saved successfully!', 'success');
 }
 
+window.handleProfileUpdate = handleProfileUpdate;
+
 function saveCurrentUserProfile() {
   if (!state.currentUser) return;
   sessionStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(state.currentUser));
