@@ -1,5 +1,32 @@
 <!DOCTYPE html>
 <html lang="en">
+
+<style>
+  /* Member profile read-only appearance */
+  #customerProfileForm.profile-view-mode input,
+  #customerProfileForm.profile-view-mode textarea {
+    background: #f8f0e5 !important;
+    border: 1px solid transparent !important;
+    box-shadow: none !important;
+    outline: none !important;
+    cursor: default !important;
+    resize: none !important;
+  }
+
+  #customerProfileForm.profile-view-mode input:focus,
+  #customerProfileForm.profile-view-mode textarea:focus {
+    border-color: transparent !important;
+    box-shadow: none !important;
+  }
+
+  #customerProfileForm.profile-view-mode #profileUsername {
+    background: #f8f0e5 !important;
+  }
+
+  #customerProfileForm button[hidden] {
+    display: none !important;
+  }
+</style>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
