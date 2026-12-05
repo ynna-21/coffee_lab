@@ -1238,9 +1238,6 @@ function updateAuthPill() {
     `;
 
   } else if (state.currentUser.role === 'member') {
-    const points =
-      (state.currentUser.loyalty && state.currentUser.loyalty.points) || 0;
-
     const cartCount = state.guestCart
       ? state.guestCart.reduce((sum, i) => sum + i.qty, 0)
       : 0;
@@ -1271,44 +1268,45 @@ function updateAuthPill() {
           </svg>
         </button>
 
-        
-        <button type="button"
-          onclick="openMemberProfile(); closeAccountDropdown();">
-          My Profile
-        </button>
-      
-        <button type="button"
-          onclick="openMemberBookings(); closeAccountDropdown();">
-          My Bookings &amp; Tickets
-        </button>
-      
-        <button type="button"
-          onclick="navigateTo('guestView'); switchGuestSubView('orders'); closeAccountDropdown();">
-          My Orders &amp; Receipts
-        </button>
-      
-        <div class="account-dropdown-divider"></div>
-      
-        <button type="button"
-          class="account-settings-toggle"
-          onclick="toggleAccountSettings(event)"
-          aria-expanded="false">
-          Settings
-          <span id="accountSettingsChevron">⌄</span>
-        </button>
-      
-        <div id="accountSettingsSubmenu" class="account-settings-submenu" hidden>
+        <div id="customerAccountDropdown" class="customer-account-dropdown" hidden>
           <button type="button"
-            onclick="openMyAddresses(); closeAccountDropdown();">
-            My Addresses
+            onclick="openMemberProfile(); closeAccountDropdown();">
+            My Profile
+          </button>
+
+          <button type="button"
+            onclick="openMemberBookings(); closeAccountDropdown();">
+            My Bookings &amp; Tickets
+          </button>
+
+          <button type="button"
+            onclick="navigateTo('guestView'); switchGuestSubView('orders'); closeAccountDropdown();">
+            My Orders &amp; Receipts
+          </button>
+
+          <div class="account-dropdown-divider"></div>
+
+          <button type="button"
+            class="account-settings-toggle"
+            onclick="toggleAccountSettings(event)"
+            aria-expanded="false">
+            Settings
+            <span id="accountSettingsChevron">⌄</span>
+          </button>
+
+          <div id="accountSettingsSubmenu" class="account-settings-submenu" hidden>
+            <button type="button"
+              onclick="openMyAddresses(); closeAccountDropdown();">
+              My Addresses
+            </button>
+          </div>
+
+          <button type="button"
+            class="account-signout-option"
+            onclick="closeAccountDropdown(); logout();">
+            Sign Out
           </button>
         </div>
-      
-        <button type="button"
-          class="account-signout-option"
-          onclick="logout()">
-          Sign Out
-        </button>
       </div>
 
       <button class="nav-link cart-icon-button ${
@@ -1316,6 +1314,29 @@ function updateAuthPill() {
           ? 'active'
           : ''
       }"
+        onclick="navigateTo('guestView'); switchGuestSubView('cart');"
+        aria-label="${cartLabel}"
+        title="${cartLabel}">
+
+        <svg class="cart-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M2.5 3h2.2l2.1 12.1a2 2 0 0 0 2 1.7h9.1a2 2 0 0 0 1.9-1.4L22 8H6"></path>
+          <circle cx="9.5" cy="20" r="1.2"></circle>
+          <circle cx="18" cy="20" r="1.2"></circle>
+        </svg>
+
+        <span class="cart-icon-badge ${cartCount === 0 ? 'is-empty' : ''}">
+          ${
+            cartCount === 0
+              ? '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v10M1 6h10"></path></svg>'
+              : cartCount
+          }
+        </span>
+      </button>
+
+      <button class="btn-switch-role customer-header-logout" onclick="logout()">
+        Log Out
+      </button>
+    `;
         onclick="navigateTo('guestView'); switchGuestSubView('cart');"
         aria-label="${cartLabel}"
         title="${cartLabel}">
