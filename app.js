@@ -591,45 +591,66 @@ function saveStoredAccounts(accounts) {
   localStorage.setItem(STORAGE_KEYS.ACCOUNTS, JSON.stringify(accounts));
 }
 
+
 function getStoredMenu() {
   const data = localStorage.getItem(STORAGE_KEYS.MENU);
-  if (!data) {
-    localStorage.setItem(STORAGE_KEYS.MENU, JSON.stringify(DEFAULT_MENU_ITEMS));
-    return [...DEFAULT_MENU_ITEMS];
-  }
-
   let stored;
-  try {
-    stored = JSON.parse(data);
-    if (!Array.isArray(stored)) stored = [];
-  } catch (error) {
-    // Recover corrupted/old browser menu data instead of rendering a blank menu.
-    stored = [];
+
+  if (!data) {
+    stored = DEFAULT_MENU_ITEMS.map(item => ({ ...item }));
+  } else {
+    try {
+      stored = JSON.parse(data);
+      if (!Array.isArray(stored)) stored = [];
+    } catch (error) {
+      stored = [];
+    }
   }
 
-  // Recover an empty saved catalog so the cashier POS menu never renders blank.
+  // Restore the default catalog if saved menu data is empty or corrupted.
   if (stored.length === 0) {
     stored = DEFAULT_MENU_ITEMS.map(item => ({ ...item }));
   }
 
-  // Reconcile every default menu product into localStorage. This repairs older
-  // saved catalogs that predate the latest categories/images while preserving
-  // user-edited prices, stock status, and other fields.
+  // Apply the latest approved menu details and prices.
   DEFAULT_MENU_ITEMS.forEach(defaultItem => {
-    const existing = stored.find(item => item && item.id === defaultItem.id);
+    const existing = stored.find(
+      item => item && item.id === defaultItem.id
+    );
+
     if (!existing) {
       stored.push({ ...defaultItem });
       return;
     }
+
+    // Keep the product information synchronized with the latest defaults.
     existing.name = defaultItem.name;
     existing.category = defaultItem.category;
     existing.image = defaultItem.image;
     existing.description = defaultItem.description;
-    if (typeof existing.price !== 'number') existing.price = defaultItem.price;
-    if (typeof existing.inStock !== 'boolean') existing.inStock = defaultItem.inStock;
+
+    // Always apply the latest approved price.
+    existing.price = defaultItem.price;
+
+    // Always synchronize drink size prices.
+    if (defaultItem.sizePrices) {
+      existing.sizePrices = { ...defaultItem.sizePrices };
+    } else {
+      delete existing.sizePrices;
+    }
+
+    // Preserve existing stock settings.
+    if (typeof existing.inStock !== 'boolean') {
+      existing.inStock = defaultItem.inStock;
+    }
   });
 
-  localStorage.setItem(STORAGE_KEYS.MENU, JSON.stringify(stored));
+  // Save the updated menu so the new prices remain in the browser.
+  localStorage.setItem(
+    STORAGE_KEYS.MENU,
+    JSON.stringify(stored)
+  );
+
   return stored;
 }
 
