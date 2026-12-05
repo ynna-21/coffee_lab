@@ -2406,9 +2406,10 @@ textarea:focus {
 
 .profile-form-actions {
   display: flex;
-  gap: 0.75rem;
-  margin-top: 1.5rem;
   flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 24px;
 }
 
 /* --------------------------------------------------------------------------
@@ -4402,6 +4403,9 @@ body {
 }
 #customerProfileView #memberProfileContent .profile-details-card {
   margin-bottom: 0 !important;
+}
+#customerProfileView #memberProfileContent .profile-details-card {
+  padding-bottom: 24px;
 }
 #customerProfileView #memberProfileContent .loyalty-hub-card {
   margin-top: 0 !important;
