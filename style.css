@@ -5437,3 +5437,29 @@ body {
   outline: none !important;
   box-shadow: 0 0 0 2px rgba(168, 93, 50, 0.12) !important;
 }
+/* CUSTOMER PROFILE - VIEW MODE */
+#customerProfileForm.profile-view-mode input:not(#profileUsername),
+#customerProfileForm.profile-view-mode textarea {
+  background-color: #ead0ad !important;
+  border: 1px solid #d9b98f !important;
+  box-shadow: none !important;
+  color: #503323 !important;
+  cursor: default !important;
+  pointer-events: none !important;
+}
+
+/* CUSTOMER PROFILE - EDIT MODE */
+#customerProfileForm:not(.profile-view-mode) input:not(#profileUsername),
+#customerProfileForm:not(.profile-view-mode) textarea {
+  background-color: #fffaf2 !important;
+  border: 1px solid #d9a36c !important;
+  color: #503323 !important;
+  cursor: text !important;
+  pointer-events: auto !important;
+}
+
+/* USERNAME ALWAYS READ-ONLY */
+#profileUsername {
+  background-color: #ead0ad !important;
+  cursor: not-allowed !important;
+}
