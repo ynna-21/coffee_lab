@@ -805,8 +805,10 @@ function navigateTo(viewId) {
     renderAdminReservationsTable();
     renderAdminOrdersTable();
   } else if (viewId === 'customerProfileView') {
-    renderCustomerProfile();
-    renderMyReservations();
+  renderCustomerProfile();
+  renderMyReservations();
+  } else if (viewId === 'customerAddressesView') {
+    renderCustomerAddresses();
   }
 }
 
@@ -3226,6 +3228,216 @@ function saveCurrentUserProfile() {
     accounts[idx] = { ...accounts[idx], ...state.currentUser };
     saveStoredAccounts(accounts);
   }
+}
+
+// ============================================================================
+// MEMBER ADDRESS MANAGEMENT
+// ============================================================================
+
+function toggleAccountSettings(event) {
+  if (event) event.stopPropagation();
+
+  const submenu = document.getElementById('accountSettingsSubmenu');
+  const toggle = document.querySelector('.account-settings-toggle');
+
+  if (!submenu || !toggle) return;
+
+  const willOpen = submenu.hidden;
+  submenu.hidden = !willOpen;
+  toggle.setAttribute('aria-expanded', String(willOpen));
+}
+
+function openMyAddresses() {
+  if (!state.currentUser || state.currentUser.role !== 'member') {
+    showToast('Please sign in as a member to manage addresses.', 'error');
+    return;
+  }
+
+  if (!Array.isArray(state.currentUser.addresses)) {
+    state.currentUser.addresses = [];
+  }
+
+  navigateTo('customerAddressesView');
+  renderCustomerAddresses();
+}
+
+function renderCustomerAddresses() {
+  const container = document.getElementById('savedAddressesList');
+  const count = document.getElementById('savedAddressCount');
+
+  if (!container || !state.currentUser) return;
+
+  const addresses = Array.isArray(state.currentUser.addresses)
+    ? state.currentUser.addresses
+    : [];
+
+  if (count) {
+    count.textContent =
+      `${addresses.length} ${addresses.length === 1 ? 'address' : 'addresses'}`;
+  }
+
+  if (!addresses.length) {
+    container.innerHTML = `
+      <div class="addresses-empty-state">
+        <h3>No saved addresses yet</h3>
+        <p>Add an address to make your next delivery easier.</p>
+      </div>
+    `;
+    return;
+  }
+
+  container.innerHTML = addresses.map(address => `
+    <div class="saved-address-item">
+      <div class="saved-address-details">
+        <div class="saved-address-title">
+          <strong>${escapeSearchHtml(address.label)}</strong>
+          ${address.isDefault ? '<span class="default-address-tag">DEFAULT</span>' : ''}
+        </div>
+
+        <strong>${escapeSearchHtml(address.recipient)}</strong>
+        <p>${escapeSearchHtml(address.contact)}</p>
+        <p>${escapeSearchHtml(address.details)}</p>
+
+        ${address.instructions
+          ? `<small>${escapeSearchHtml(address.instructions)}</small>`
+          : ''}
+      </div>
+
+      <div class="saved-address-actions">
+        <button type="button"
+          onclick="editCustomerAddress('${address.id}')">Edit</button>
+
+        <button type="button"
+          onclick="deleteCustomerAddress('${address.id}')">Delete</button>
+
+        ${!address.isDefault
+          ? `<button type="button"
+              onclick="setDefaultCustomerAddress('${address.id}')">
+              Set as Default
+            </button>`
+          : ''}
+      </div>
+    </div>
+  `).join('');
+}
+
+function showAddressForm() {
+  const form = document.getElementById('customerAddressForm');
+  const container = document.getElementById('addressFormContainer');
+
+  if (!form || !container) return;
+
+  form.reset();
+  document.getElementById('addressEditId').value = '';
+  document.getElementById('addressFormTitle').textContent = 'Add New Address';
+
+  container.hidden = false;
+  container.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function hideAddressForm() {
+  const container = document.getElementById('addressFormContainer');
+  const form = document.getElementById('customerAddressForm');
+
+  if (container) container.hidden = true;
+  if (form) form.reset();
+}
+
+function saveCustomerAddress(event) {
+  event.preventDefault();
+
+  if (!state.currentUser || state.currentUser.role !== 'member') return;
+
+  const addresses = Array.isArray(state.currentUser.addresses)
+    ? [...state.currentUser.addresses]
+    : [];
+
+  const editId = document.getElementById('addressEditId').value;
+
+  const address = {
+    id: editId || `ADDR-${Date.now()}`,
+    label: document.getElementById('addressLabel').value.trim(),
+    recipient: document.getElementById('addressRecipient').value.trim(),
+    contact: document.getElementById('addressContact').value.trim(),
+    details: document.getElementById('addressDetails').value.trim(),
+    instructions: document.getElementById('addressInstructions').value.trim(),
+    isDefault: document.getElementById('addressIsDefault').checked
+  };
+
+  if (!address.label || !address.recipient ||
+      !address.contact || !address.details) {
+    showToast('Please complete all required address fields.', 'error');
+    return;
+  }
+
+  const existingIndex = addresses.findIndex(item => item.id === editId);
+
+  if (address.isDefault || addresses.length === 0) {
+    addresses.forEach(item => item.isDefault = false);
+    address.isDefault = true;
+  }
+
+  if (existingIndex >= 0) {
+    addresses[existingIndex] = address;
+  } else {
+    addresses.push(address);
+  }
+
+  state.currentUser.addresses = addresses;
+
+  saveCurrentUserProfile();
+  renderCustomerAddresses();
+  hideAddressForm();
+
+  showToast('Address saved successfully!', 'success');
+}
+
+function editCustomerAddress(id) {
+  const address = (state.currentUser.addresses || [])
+    .find(item => item.id === id);
+
+  if (!address) return;
+
+  document.getElementById('addressEditId').value = address.id;
+  document.getElementById('addressLabel').value = address.label || '';
+  document.getElementById('addressRecipient').value = address.recipient || '';
+  document.getElementById('addressContact').value = address.contact || '';
+  document.getElementById('addressDetails').value = address.details || '';
+  document.getElementById('addressInstructions').value = address.instructions || '';
+  document.getElementById('addressIsDefault').checked = !!address.isDefault;
+
+  document.getElementById('addressFormTitle').textContent = 'Edit Address';
+
+  const container = document.getElementById('addressFormContainer');
+  container.hidden = false;
+  container.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function deleteCustomerAddress(id) {
+  const confirmed = confirm('Are you sure you want to delete this address?');
+
+  if (!confirmed) return;
+
+  state.currentUser.addresses =
+    (state.currentUser.addresses || []).filter(item => item.id !== id);
+
+  saveCurrentUserProfile();
+  renderCustomerAddresses();
+
+  showToast('Address deleted.', 'success');
+}
+
+function setDefaultCustomerAddress(id) {
+  const addresses = state.currentUser.addresses || [];
+
+  addresses.forEach(address => {
+    address.isDefault = address.id === id;
+  });
+
+  saveCurrentUserProfile();
+  renderCustomerAddresses();
+
+  showToast('Default address updated.', 'success');
 }
 
 function quickFillReservationFromProfile() {
