@@ -2161,7 +2161,7 @@ function renderGuestMenu() {
             : `openCustomizerModal('${item.id}', 'guest')`
         }"
         ${!item.inStock ? 'disabled' : ''}>
-        ${item.category === 'Hot Coffee' ? 'Add to Cart' :
+        ${item.category === 'Hot Coffee' ? 'Add to Tray' :
           item.category === 'Pastries' ? 'Add Item' : 'Customize'}
       </button>
       </div>
