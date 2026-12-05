@@ -2154,11 +2154,16 @@ function renderGuestMenu() {
       <div class="menu-card-bottom">
         <span class="item-price">₱${item.price.toFixed(2)}</span>
 
-        <button class="btn btn-primary btn-sm"
-          onclick="openCustomizerModal('${item.id}', 'guest')"
-          ${!item.inStock ? 'disabled' : ''}>
-          ${item.category === 'Pastries' ? 'Add Item' : 'Customize'}
-        </button>
+      <button class="btn btn-primary btn-sm"
+        onclick="${
+          item.category === 'Hot Coffee' || item.category === 'Pastries'
+            ? `addGuestMenuItem('${item.id}')`
+            : `openCustomizerModal('${item.id}', 'guest')`
+        }"
+        ${!item.inStock ? 'disabled' : ''}>
+        ${item.category === 'Hot Coffee' ? 'Add to Cart' :
+          item.category === 'Pastries' ? 'Add Item' : 'Customize'}
+      </button>
       </div>
     </div>
   `).join('');
@@ -2175,6 +2180,22 @@ function addGuestCartItem(cartItem) {
     'Added ' + cartItem.name + ' to cart tray.',
     'success'
   );
+}
+
+function addGuestMenuItem(itemId) {
+  const menu = getStoredMenu();
+  const item = menu.find(i => i.id === itemId);
+
+  if (!item || !item.inStock) return;
+
+  addGuestCartItem({
+    id: item.id,
+    name: item.name,
+    size: 'Standard',
+    price: Number(item.price) || 0,
+    qty: 1,
+    mods: ''
+  });
 }
 
 function updateGuestCartUI() {
@@ -3248,20 +3269,23 @@ function renderPosCatalog() {
 function handlePosItemClick(itemId) {
   const menu = getStoredMenu();
   const item = menu.find(i => i.id === itemId);
+
   if (!item || !item.inStock) return;
 
-  if (item.category === 'Pastries') {
+  if (item.category === 'Hot Coffee' || item.category === 'Pastries') {
     addPosTicketItem({
       id: item.id,
       name: item.name,
       size: 'Standard',
-      price: item.price,
+      price: Number(item.price) || 0,
       qty: 1,
       mods: ''
     });
-  } else {
-    openCustomizerModal(itemId, 'cashier');
+
+    return;
   }
+
+  openCustomizerModal(itemId, 'cashier');
 }
 
 function addPosTicketItem(item) {
