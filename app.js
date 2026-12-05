@@ -3079,6 +3079,7 @@ function renderPointsHistory(history) {
   }).join('');
 }
 
+
 function setProfileEditMode(isEditing) {
   const form = document.getElementById('customerProfileForm');
   if (!form) return;
@@ -3095,7 +3096,6 @@ function setProfileEditMode(isEditing) {
     if (field) field.readOnly = !isEditing;
   });
 
-  // Username must remain read-only.
   const username = document.getElementById('profileUsername');
   if (username) username.readOnly = true;
 
@@ -3105,9 +3105,25 @@ function setProfileEditMode(isEditing) {
   const saveBtn = document.getElementById('saveProfileBtn');
   const cancelBtn = document.getElementById('cancelProfileBtn');
 
-  if (editBtn) editBtn.hidden = isEditing;
-  if (saveBtn) saveBtn.hidden = !isEditing;
-  if (cancelBtn) cancelBtn.hidden = !isEditing;
+  if (editBtn) {
+    editBtn.hidden = isEditing;
+    editBtn.style.display = isEditing ? 'none' : '';
+  }
+
+  if (saveBtn) {
+    saveBtn.hidden = !isEditing;
+    saveBtn.style.display = isEditing ? '' : 'none';
+  }
+
+  if (cancelBtn) {
+    cancelBtn.hidden = !isEditing;
+    cancelBtn.style.display = isEditing ? '' : 'none';
+  }
+}
+
+function cancelProfileEditing() {
+  renderCustomerProfile();
+  showToast('Profile changes cancelled.', 'info');
 }
 
 function cancelProfileEditing() {
