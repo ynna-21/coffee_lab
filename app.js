@@ -1287,19 +1287,9 @@ function updateAuthPill() {
           <div class="account-dropdown-divider"></div>
 
           <button type="button"
-            class="account-settings-toggle"
-            onclick="toggleAccountSettings(event)"
-            aria-expanded="false">
-            Settings
-            <span id="accountSettingsChevron">⌄</span>
+          onclick="openMyAddresses(); closeAccountDropdown();">
+          My Addresses
           </button>
-
-          <div id="accountSettingsSubmenu" class="account-settings-submenu" hidden>
-            <button type="button"
-              onclick="openMyAddresses(); closeAccountDropdown();">
-              My Addresses
-            </button>
-          </div>
 
           <button type="button"
 
