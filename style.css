@@ -5392,3 +5392,45 @@ body {
     object-fit: cover;
     object-position: center 85%;
 }
+/* =========================================
+   MEMBER PROFILE - READ-ONLY VIEW
+========================================= */
+
+#customerProfileForm.profile-view-mode input,
+#customerProfileForm.profile-view-mode textarea {
+  background: rgba(255, 255, 255, 0.58);
+  border: 1px solid transparent;
+  box-shadow: none;
+  color: var(--espresso-dark);
+  cursor: default;
+  resize: none;
+  outline: none;
+  pointer-events: none;
+}
+
+#customerProfileForm.profile-view-mode textarea {
+  min-height: 90px;
+}
+
+#customerProfileForm.profile-view-mode input:focus,
+#customerProfileForm.profile-view-mode textarea:focus {
+  border-color: transparent;
+  box-shadow: none;
+}
+
+/* Keep the username visibly non-editable */
+#profileUsername {
+  background: rgba(255, 255, 255, 0.58);
+}
+
+/* Action buttons */
+.profile-form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.profile-form-actions button[hidden] {
+  display: none !important;
+}
