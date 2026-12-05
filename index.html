@@ -573,15 +573,38 @@
                   <small class="form-hint">Automatically pre-filled whenever you order delivery or pickup.</small>
                 </div>
 
-                <div class="profile-form-actions">
-                  <button type="submit" class="btn btn-primary btn-md">
-                    Save Profile Changes
-                  </button>
-                  <button type="button" class="btn btn-outline btn-md" onclick="quickFillReservationFromProfile()">
-                    Pre-fill Table Reservation &rarr;
-                  </button>
-                </div>
-              </form>
+               <div class="profile-form-actions">
+              <button
+                type="button"
+                id="editProfileBtn"
+                class="btn btn-primary btn-md"
+                onclick="setProfileEditMode(true)">
+                Edit Profile
+              </button>
+            
+              <button
+                type="submit"
+                id="saveProfileBtn"
+                class="btn btn-primary btn-md"
+                hidden>
+                Save Changes
+              </button>
+            
+              <button
+                type="button"
+                id="cancelProfileBtn"
+                class="btn btn-outline btn-md"
+                onclick="cancelProfileEditing()"
+                hidden>
+                Cancel
+              </button>
+            
+              <button
+                type="button"
+                class="btn btn-outline btn-md"
+                onclick="quickFillReservationFromProfile()">
+                Pre-fill Table Reservation →
+              </button>
             </div>
 
             <!-- Right Column: Loyalty Connoisseur Card & Rewards Hub -->
