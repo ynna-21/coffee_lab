@@ -5397,12 +5397,12 @@ body {
     object-position: center 85%;
 }
 /* =========================================
-   MEMBER PROFILE - READ-ONLY VIEW
+   MEMBER PROFILE - VIEW MODE
 ========================================= */
 
 #customerProfileForm.profile-view-mode input,
 #customerProfileForm.profile-view-mode textarea {
-  background: #f8f0e5 !important;
+  background: #ead0ad !important;
   border: 1px solid transparent !important;
   box-shadow: none !important;
   color: var(--espresso-dark) !important;
@@ -5412,23 +5412,28 @@ body {
   pointer-events: none !important;
 }
 
-#customerProfileForm.profile-view-mode input:focus,
-#customerProfileForm.profile-view-mode textarea:focus {
-  border-color: transparent !important;
+/* Username stays beige in both modes */
+#profileUsername {
+  background: #ead0ad !important;
+  cursor: not-allowed !important;
+}
+
+/* =========================================
+   MEMBER PROFILE - EDIT MODE
+========================================= */
+
+#customerProfileForm:not(.profile-view-mode) input:not(#profileUsername),
+#customerProfileForm:not(.profile-view-mode) textarea {
+  background: #fffaf2 !important;
+  border: 1px solid #d9a36c !important;
   box-shadow: none !important;
+  cursor: text !important;
+  pointer-events: auto !important;
 }
 
-#customerProfileForm.profile-view-mode #profileUsername {
-  background: #f8f0e5 !important;
-}
-
-.profile-form-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  align-items: center;
-}
-
-.profile-form-actions button[hidden] {
-  display: none !important;
+#customerProfileForm:not(.profile-view-mode) input:focus,
+#customerProfileForm:not(.profile-view-mode) textarea:focus {
+  border-color: #a85d32 !important;
+  outline: none !important;
+  box-shadow: 0 0 0 2px rgba(168, 93, 50, 0.12) !important;
 }
