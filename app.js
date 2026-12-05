@@ -59,7 +59,6 @@ const DEFAULT_MENU_ITEMS = [
     category: 'Hot Coffee',
     image: 'hot-drinks/brewed-coffee.png',
     price: 39.00,
-    calories: 5,
     description: 'Freshly brewed coffee with a smooth, balanced flavor.',
     inStock: true
   },
@@ -68,8 +67,7 @@ const DEFAULT_MENU_ITEMS = [
     name: 'Rich Latte',
     category: 'Hot Coffee',
     image: 'hot-drinks/rich-latte.png',
-    price: 5.75,
-    calories: 220,
+    price: 39.00,
     description: 'Espresso blended with steamed milk for a rich, creamy cup.',
     inStock: true
   },
@@ -78,8 +76,7 @@ const DEFAULT_MENU_ITEMS = [
     name: 'Spanish Latte',
     category: 'Hot Coffee',
     image: 'hot-drinks/spanish-latte.png',
-    price: 4.50,
-    calories: 90,
+    price: 39.00,
     description: 'Espresso with milk and a sweet, creamy Spanish-style finish.',
     inStock: true
   },
@@ -89,7 +86,6 @@ const DEFAULT_MENU_ITEMS = [
     category: 'Hot Coffee',
     image: 'hot-drinks/caramel-latte.png',
     price: 39.00,
-    calories: 340,
     description: 'Espresso and steamed milk finished with buttery caramel sweetness.',
     inStock: true
   },
@@ -98,7 +94,6 @@ const DEFAULT_MENU_ITEMS = [
     name: 'Nitro Cold Brew Reserve',
     category: 'Cold Coffee',
     price: 5.50,
-    calories: 5,
     description: 'Slow-steeped for 20 hours and nitrogen-infused on tap for a cascading stout-like head.',
     inStock: true
   },
@@ -107,7 +102,6 @@ const DEFAULT_MENU_ITEMS = [
     name: 'Iced Spanish Brown Sugar Latte',
     category: 'Cold Coffee',
     price: 6.25,
-    calories: 260,
     description: 'Shaken espresso with condensed milk, spiced cinnamon, brown sugar, and oat milk over crystal ice.',
     inStock: true
   },
@@ -116,7 +110,6 @@ const DEFAULT_MENU_ITEMS = [
     name: 'Ceremonial Matcha Cloud',
     category: 'Teas & Lattes',
     price: 6.50,
-    calories: 180,
     description: 'First-harvest Uji ceremonial matcha whisked fresh with oat milk and cold foam top.',
     inStock: true
   },
@@ -125,7 +118,6 @@ const DEFAULT_MENU_ITEMS = [
     name: 'Cardamom Chai Tea Latte',
     category: 'Teas & Lattes',
     price: 5.50,
-    calories: 210,
     description: 'Black tea slow-simmered with crushed green cardamom, fresh ginger, cinnamon, and steamed milk.',
     inStock: true
   },
@@ -134,7 +126,6 @@ const DEFAULT_MENU_ITEMS = [
     name: 'Flaky French Butter Croissant',
     category: 'Pastries',
     price: 4.25,
-    calories: 290,
     description: 'Traditional 72-layer laminated pastry made with cultured French Normandy butter.',
     inStock: true
   },
@@ -143,7 +134,6 @@ const DEFAULT_MENU_ITEMS = [
     name: 'Almond Frangipane Danish',
     category: 'Pastries',
     price: 4.85,
-    calories: 360,
     description: 'Crisp pastry filled with sweet almond cream, topped with toasted sliced almonds and powdered sugar.',
     inStock: false
   },
@@ -152,8 +142,7 @@ const DEFAULT_MENU_ITEMS = [
     name: 'Chocolate Latte',
     category: 'Hot Coffee',
     image: 'hot-drinks/chocolate-latte.png',
-    price: 6.00,
-    calories: 280,
+    price: 39.00,
     description: 'A creamy latte blended with rich chocolate, served without whipped cream.',
     inStock: true
   },
@@ -162,8 +151,7 @@ const DEFAULT_MENU_ITEMS = [
     name: 'Mocha Latte',
     category: 'Hot Coffee',
     image: 'hot-drinks/mocha-latte.png',
-    price: 6.25,
-    calories: 300,
+    price: 39.00,
     description: 'Espresso and steamed milk with a smooth chocolate mocha flavor, without whipped cream.',
     inStock: true
   },
@@ -172,8 +160,7 @@ const DEFAULT_MENU_ITEMS = [
     name: 'Flying Saucer',
     category: 'Burgers',
     image: 'burgers/flying-saucer.png',
-    price: 229.00,
-    calories: 520,
+    price: 39.00,
     description: 'A hearty flying saucer burger, toasted and filled with savory goodness.',
     inStock: true
   },
@@ -182,8 +169,7 @@ const DEFAULT_MENU_ITEMS = [
     name: 'Classic Burger',
     category: 'Burgers',
     image: 'burgers/classic-burger.png',
-    price: 159.00,
-    calories: 390,
+    price: 40.00,
     description: 'A classic burger with a juicy patty and fresh toppings.',
     inStock: true
   },
@@ -192,8 +178,7 @@ const DEFAULT_MENU_ITEMS = [
     name: 'Egg Burger',
     category: 'Burgers',
     image: 'burgers/egg-burger.png',
-    price: 179.00,
-    calories: 440,
+    price: 35.00,
     description: 'A savory burger topped with a cooked egg.',
     inStock: true
   },
@@ -202,8 +187,7 @@ const DEFAULT_MENU_ITEMS = [
     name: 'Cheeseburger',
     category: 'Burgers',
     image: 'burgers/cheeseburger.png',
-    price: 179.00,
-    calories: 420,
+    price: 45.00,
     description: 'A classic burger with melted cheese and fresh toppings.',
     inStock: true
   },
@@ -212,8 +196,7 @@ const DEFAULT_MENU_ITEMS = [
     name: 'Cheesy Egg Burger',
     category: 'Burgers',
     image: 'burgers/cheesy-egg-burger.png',
-    price: 199.00,
-    calories: 470,
+    price: 49.00,
     description: 'A burger layered with melted cheese and a cooked egg.',
     inStock: true
   },
@@ -222,8 +205,7 @@ const DEFAULT_MENU_ITEMS = [
     name: 'Ham & Cheese Burger',
     category: 'Burgers',
     image: 'burgers/ham-cheese-burger.png',
-    price: 189.00,
-    calories: 460,
+    price: 45.00,
     description: 'A burger with savory ham and melted cheese.',
     inStock: true
   },
@@ -232,8 +214,7 @@ const DEFAULT_MENU_ITEMS = [
     name: 'Ham & Egg Burger',
     category: 'Burgers',
     image: 'burgers/ham-egg-burger.png',
-    price: 199.00,
-    calories: 480,
+    price: 45.00,
     description: 'A burger topped with savory ham and a cooked egg.',
     inStock: true
   },
@@ -242,8 +223,7 @@ const DEFAULT_MENU_ITEMS = [
     name: 'Hotdog Sandwich',
     category: 'Burgers',
     image: 'burgers/hotdog-sandwich.png',
-    price: 149.00,
-    calories: 380,
+    price: 55.00,
     description: 'A classic hotdog sandwich served in a soft bun.',
     inStock: true
   },
@@ -252,8 +232,8 @@ const DEFAULT_MENU_ITEMS = [
     name: 'Choco Fudge',
     category: 'Frappe',
     image: 'frappe/choco-fudge.png',
-    price: 169.00,
-    calories: 350,
+    price: 39.00,
+    sizePrices: { '12oz': 39.00, '16oz': 59.00 },
     description: 'A creamy chocolate frappe blended with rich chocolate fudge.',
     inStock: true
   },
@@ -262,8 +242,8 @@ const DEFAULT_MENU_ITEMS = [
     name: 'Choco Kisses',
     category: 'Frappe',
     image: 'frappe/choco-kisses.png',
-    price: 179.00,
-    calories: 360,
+    price: 39.00,
+    sizePrices: { '12oz': 39.00, '16oz': 59.00 },
     description: 'A chocolate frappe with a sweet chocolate-kissed flavor.',
     inStock: true
   },
@@ -272,8 +252,8 @@ const DEFAULT_MENU_ITEMS = [
     name: 'Caramel Fudge',
     category: 'Frappe',
     image: 'frappe/caramel-fudge.png',
-    price: 179.00,
-    calories: 370,
+    price: 39.00,
+    sizePrices: { '12oz': 39.00, '16oz': 59.00 },
     description: 'A smooth frappe blended with caramel and fudge flavors.',
     inStock: true
   },
@@ -282,8 +262,8 @@ const DEFAULT_MENU_ITEMS = [
     name: 'Cookies & Cream',
     category: 'Frappe',
     image: 'frappe/cookies-and-cream.png',
-    price: 189.00,
-    calories: 390,
+    price: 39.00,
+    sizePrices: { '12oz': 39.00, '16oz': 59.00 },
     description: 'A creamy frappe blended with cookies and cream.',
     inStock: true
   },
@@ -292,8 +272,8 @@ const DEFAULT_MENU_ITEMS = [
     name: 'Strawberry Frappe',
     category: 'Frappe',
     image: 'frappe/strawberry.png',
-    price: 179.00,
-    calories: 350,
+    price: 39.00,
+    sizePrices: { '12oz': 39.00, '16oz': 59.00 },
     description: 'A refreshing strawberry frappe with a sweet, creamy finish.',
     inStock: true
   },
@@ -302,8 +282,8 @@ const DEFAULT_MENU_ITEMS = [
     name: 'Strawberry Fruit Soda',
     category: 'Fruit Soda',
     image: 'fruit-soda/strawberry-fruit-soda.jpg',
-    price: 99.00,
-    calories: 160,
+    price: 39.00,
+    sizePrices: { '12oz': 39.00, '16oz': 59.00 },
     description: 'A sparkling fruit soda with a sweet strawberry flavor.',
     inStock: true
   },
@@ -312,8 +292,8 @@ const DEFAULT_MENU_ITEMS = [
     name: 'Blueberry Fruit Soda',
     category: 'Fruit Soda',
     image: 'fruit-soda/blueberry-fruit-soda.jpg',
-    price: 109.00,
-    calories: 165,
+    price: 39.00,
+    sizePrices: { '12oz': 39.00, '16oz': 59.00 },
     description: 'A refreshing soda with a sweet blueberry flavor.',
     inStock: true
   },
@@ -322,8 +302,8 @@ const DEFAULT_MENU_ITEMS = [
     name: 'Mango Fruit Soda',
     category: 'Fruit Soda',
     image: 'fruit-soda/mango-fruit-soda.jpg',
-    price: 109.00,
-    calories: 170,
+    price: 39.00,
+    sizePrices: { '12oz': 39.00, '16oz': 59.00 },
     description: 'A bubbly fruit soda with tropical mango flavor.',
     inStock: true
   },
@@ -332,8 +312,8 @@ const DEFAULT_MENU_ITEMS = [
     name: 'Lychee Fruit Soda',
     category: 'Fruit Soda',
     image: 'fruit-soda/lychee-fruit-soda.jpg',
-    price: 109.00,
-    calories: 155,
+    price: 39.00,
+    sizePrices: { '12oz': 39.00, '16oz': 59.00 },
     description: 'A light and refreshing soda with fragrant lychee flavor.',
     inStock: true
   },
@@ -342,8 +322,8 @@ const DEFAULT_MENU_ITEMS = [
     name: 'Green Apple Fruit Soda',
     category: 'Fruit Soda',
     image: 'fruit-soda/green-apple-fruit-soda.jpg',
-    price: 109.00,
-    calories: 160,
+    price: 39.00,
+    sizePrices: { '12oz': 39.00, '16oz': 59.00 },
     description: 'A crisp, sparkling soda with green apple flavor.',
     inStock: true
   },
@@ -352,8 +332,8 @@ const DEFAULT_MENU_ITEMS = [
     name: 'Four Seasons Soda',
     category: 'Fruit Soda',
     image: 'fruit-soda/four-seasons-soda.jpg',
-    price: 119.00,
-    calories: 175,
+    price: 39.00,
+    sizePrices: { '12oz': 39.00, '16oz': 59.00 },
     description: 'A refreshing mixed-fruit soda inspired by four-season fruit flavors.',
     inStock: true
   },
@@ -362,8 +342,8 @@ const DEFAULT_MENU_ITEMS = [
     name: 'Blue Lemonade',
     category: 'Fruit Soda',
     image: 'fruit-soda/blue-lemonade.jpg',
-    price: 119.00,
-    calories: 165,
+    price: 39.00,
+    sizePrices: { '12oz': 39.00, '16oz': 59.00 },
     description: 'A bright, citrusy lemonade with a refreshing blue finish.',
     inStock: true
   },
@@ -372,8 +352,8 @@ const DEFAULT_MENU_ITEMS = [
     name: 'Spanish Latte',
     category: 'Iced Drinks',
     image: 'iced-drinks/spanish-latte.png',
-    price: 149.00,
-    calories: 260,
+    price: 39.00,
+    sizePrices: { '12oz': 39.00, '16oz': 59.00 },
     description: 'Iced espresso with milk and a sweet, creamy Spanish-style finish.',
     inStock: true
   },
@@ -382,8 +362,8 @@ const DEFAULT_MENU_ITEMS = [
     name: 'Caramel Macchiato',
     category: 'Iced Drinks',
     image: 'iced-drinks/caramel-macchiato.png',
-    price: 159.00,
-    calories: 280,
+    price: 39.00,
+    sizePrices: { '12oz': 39.00, '16oz': 59.00 },
     description: 'Iced espresso layered with milk and caramel sweetness.',
     inStock: true
   },
@@ -392,8 +372,7 @@ const DEFAULT_MENU_ITEMS = [
     name: 'Matcha Latte',
     category: 'Iced Drinks',
     image: 'iced-drinks/matcha-latte.png',
-    price: 159.00,
-    calories: 250,
+    price: 39.00,
     description: 'A refreshing iced matcha latte with smooth milk.',
     inStock: true
   },
@@ -402,8 +381,8 @@ const DEFAULT_MENU_ITEMS = [
     name: 'Dirty Matcha',
     category: 'Iced Drinks',
     image: 'iced-drinks/dirty-matcha.png',
-    price: 169.00,
-    calories: 270,
+    price: 39.00,
+    sizePrices: { '12oz': 39.00, '16oz': 59.00 },
     description: 'Matcha latte combined with a shot of espresso.',
     inStock: true
   },
@@ -412,8 +391,8 @@ const DEFAULT_MENU_ITEMS = [
     name: 'Choco Latte',
     category: 'Iced Drinks',
     image: 'iced-drinks/choco-latte.png',
-    price: 149.00,
-    calories: 290,
+    price: 39.00,
+    sizePrices: { '12oz': 39.00, '16oz': 59.00 },
     description: 'A chilled latte with rich chocolate flavor.',
     inStock: true
   },
@@ -422,19 +401,17 @@ const DEFAULT_MENU_ITEMS = [
     name: 'Mocha Latte',
     category: 'Iced Drinks',
     image: 'iced-drinks/mocha-latte.png',
-    price: 159.00,
-    calories: 300,
+    price: 39.00,
+    sizePrices: { '12oz': 39.00, '16oz': 59.00 },
     description: 'Iced espresso blended with chocolate and milk.',
     inStock: true
   },
-  
   {
     id: 'item-39',
     name: 'Cheeseburger & Fries',
     category: 'Snack Combos',
     image: 'snack-combos/04_cheeseburger_and_fries.png',
-    price: 229.00,
-    calories: 540,
+    price: 75.00,
     description: 'A cheeseburger served with a side of crispy fries.',
     inStock: true
   },
@@ -443,8 +420,7 @@ const DEFAULT_MENU_ITEMS = [
     name: 'Cheesy Egg Burger & Fries',
     category: 'Snack Combos',
     image: 'snack-combos/05_cheesy_egg_burger_and_fries.png',
-    price: 249.00,
-    calories: 590,
+    price: 89.00,
     description: 'A cheesy egg burger served with a side of crispy fries.',
     inStock: true
   },
@@ -453,8 +429,7 @@ const DEFAULT_MENU_ITEMS = [
     name: 'Classic Burger & Fries',
     category: 'Snack Combos',
     image: 'snack-combos/02_classic_burger_and_fries.png',
-    price: 209.00,
-    calories: 510,
+    price: 75.00,
     description: 'A classic burger served with a side of crispy fries.',
     inStock: true
   },
@@ -463,8 +438,7 @@ const DEFAULT_MENU_ITEMS = [
     name: 'Egg Burger & Fries',
     category: 'Snack Combos',
     image: 'snack-combos/03_egg_burger_and_fries.png',
-    price: 229.00,
-    calories: 560,
+    price: 75.00,
     description: 'An egg burger served with a side of crispy fries.',
     inStock: true
   },
@@ -473,8 +447,7 @@ const DEFAULT_MENU_ITEMS = [
     name: 'Flying Saucer & Fries',
     category: 'Snack Combos',
     image: 'snack-combos/01_flying_saucer_and_fries.png',
-    price: 279.00,
-    calories: 650,
+    price: 75.00,
     description: 'A toasted flying saucer burger served with a side of crispy fries.',
     inStock: true
   },
@@ -483,8 +456,7 @@ const DEFAULT_MENU_ITEMS = [
     name: 'Ham & Cheese Burger & Fries',
     category: 'Snack Combos',
     image: 'snack-combos/06_ham_and_cheese_burger_and_fries.png',
-    price: 249.00,
-    calories: 580,
+    price: 79.00,
     description: 'A ham and cheese burger served with a side of crispy fries.',
     inStock: true
   },
@@ -493,8 +465,7 @@ const DEFAULT_MENU_ITEMS = [
     name: 'Ham & Egg Burger & Fries',
     category: 'Snack Combos',
     image: 'snack-combos/07_ham_and_egg_burger_and_fries.png',
-    price: 249.00,
-    calories: 600,
+    price: 89.00,
     description: 'A ham and egg burger served with a side of crispy fries.',
     inStock: true
   },
@@ -503,13 +474,11 @@ const DEFAULT_MENU_ITEMS = [
     name: 'Hotdog & Fries',
     category: 'Snack Combos',
     image: 'snack-combos/file_00000000adac82078068498a47217331.png',
-    price: 169.00,
-    calories: 480,
+    price: 109.00,
     description: 'A hotdog sandwich served with a side of crispy fries.',
     inStock: true
   }
 ];
-
 const DEFAULT_ORDERS = [
   {
     id: 'LAB-1001',
@@ -675,6 +644,7 @@ function getStoredOrders() {
     return [...DEFAULT_ORDERS];
   }
   const orders = JSON.parse(data);
+
   // Keep the built-in demo receipts aligned with the payment methods accepted
   // by the shop, including when an older demo dataset is already saved locally.
   const demoPaymentMethods = {
@@ -701,6 +671,7 @@ function getStoredOrders() {
       ], subtotal: 12.50, tax: 1.04, total: 13.54
     }
   };
+
   orders.forEach(order => {
     if (!order) return;
     if (demoPaymentMethods[order.id] && order.paymentMethod !== demoPaymentMethods[order.id]) {
@@ -747,13 +718,13 @@ function resetToSampleData() {
     refreshAllViews();
   }
 }
-
 // ============================================================================
 // 2. STATE MANAGEMENT & NAVIGATION
 // ============================================================================
 
 const state = {
-  currentView: 'authView',  guestSubView: 'menu',
+  currentView: 'authView',
+  guestSubView: 'menu',
   currentUser: null,
   guestCart: [],
   posTicket: [],
@@ -781,9 +752,13 @@ function navigateTo(viewId) {
 
   state.currentView = viewId;
   reservationNavActive = false;
-  document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
-  
+
+  document.querySelectorAll('.view-section').forEach(sec =>
+    sec.classList.remove('active')
+  );
+
   const target = document.getElementById(viewId);
+
   if (target) {
     target.classList.add('active');
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -792,7 +767,7 @@ function navigateTo(viewId) {
   updateRoleNav();
 
   if (viewId === 'homeAboutView') {
-    // reservations section removed from home; nothing extra to render
+    // Reservations section removed from home; nothing extra to render.
   } else if (viewId === 'guestView') {
     renderGuestMenu();
     updateGuestCartUI();
@@ -817,6 +792,7 @@ function scrollToReservation() {
   navigateTo('homeAboutView');
   reservationNavActive = true;
   updateRoleNav();
+
   setTimeout(() => {
     const el = document.getElementById('reservationSection');
     if (el) el.scrollIntoView({ behavior: 'smooth' });
@@ -848,20 +824,40 @@ function initAuth() {
 }
 
 function switchAuthTab(tabName) {
-  document.getElementById('tabBtnLogin').classList.toggle('active', tabName === 'login');
-  document.getElementById('tabBtnSignup').classList.toggle('active', tabName === 'signup');
-  document.getElementById('authLoginTab').classList.toggle('active', tabName === 'login');
-  document.getElementById('authSignupTab').classList.toggle('active', tabName === 'signup');
+  document.getElementById('tabBtnLogin').classList.toggle(
+    'active',
+    tabName === 'login'
+  );
+
+  document.getElementById('tabBtnSignup').classList.toggle(
+    'active',
+    tabName === 'signup'
+  );
+
+  document.getElementById('authLoginTab').classList.toggle(
+    'active',
+    tabName === 'login'
+  );
+
+  document.getElementById('authSignupTab').classList.toggle(
+    'active',
+    tabName === 'signup'
+  );
 }
 
 function handleLoginSubmit(e) {
   e.preventDefault();
+
   const username = document.getElementById('loginUsername').value.trim();
   const password = document.getElementById('loginPassword').value.trim();
 
   const accounts = getStoredAccounts();
+
   const account = accounts.find(a =>
-    (a.username.toLowerCase() === username.toLowerCase() || (a.email && a.email.toLowerCase() === username.toLowerCase())) &&
+    (
+      a.username.toLowerCase() === username.toLowerCase() ||
+      (a.email && a.email.toLowerCase() === username.toLowerCase())
+    ) &&
     a.password === password
   );
 
@@ -869,21 +865,36 @@ function handleLoginSubmit(e) {
     setCurrentUser(account);
     showToast('Welcome back, ' + account.name + '!', 'success');
   } else {
-    if ((username === 'admin' && password === 'admin123') || (username === 'cashier' && password === 'cashier123')) {
+    if (
+      (username === 'admin' && password === 'admin123') ||
+      (username === 'cashier' && password === 'cashier123')
+    ) {
       quickLogin(username);
       return;
     }
-    showToast('Invalid member credentials. You can also click "Continue as Guest" or register.', 'error');
+
+    showToast(
+      'Invalid member credentials. You can also click "Continue as Guest" or register.',
+      'error'
+    );
   }
 }
 
 function handleSignupSubmit(e) {
   e.preventDefault();
+
   const fullName = document.getElementById('signupFullName').value.trim();
   const username = document.getElementById('signupUsername').value.trim().toLowerCase();
   const email = document.getElementById('signupEmail').value.trim();
-  const contact = document.getElementById('signupContact') ? document.getElementById('signupContact').value.trim() : '';
-  const deliveryAddress = document.getElementById('signupDeliveryAddress') ? document.getElementById('signupDeliveryAddress').value.trim() : '';
+
+  const contact = document.getElementById('signupContact')
+    ? document.getElementById('signupContact').value.trim()
+    : '';
+
+  const deliveryAddress = document.getElementById('signupDeliveryAddress')
+    ? document.getElementById('signupDeliveryAddress').value.trim()
+    : '';
+
   const password = document.getElementById('signupPassword').value.trim();
 
   if (password.length < 4) {
@@ -892,12 +903,14 @@ function handleSignupSubmit(e) {
   }
 
   const accounts = getStoredAccounts();
+
   if (accounts.some(a => a.username.toLowerCase() === username)) {
     showToast('Username already taken. Please choose another.', 'error');
     return;
   }
 
   const today = new Date().toISOString().split('T')[0];
+
   const newAccount = {
     username,
     password,
@@ -905,14 +918,23 @@ function handleSignupSubmit(e) {
     role: 'member',
     email,
     contact: contact || '+63 917 555 0192',
-    deliveryAddress: deliveryAddress || '972 LNC Bldg., Maharlika Highway, Banga 1st, Plaridel, Bulacan 3004',
+    deliveryAddress: deliveryAddress ||
+      '972 LNC Bldg., Maharlika Highway, Banga 1st, Plaridel, Bulacan 3004',
+
     loyalty: {
       points: 100,
       tier: 'Bronze',
       lifetimePoints: 100,
+
       history: [
-        { date: today, desc: 'Welcome Member Sign-Up Bonus', points: 100, type: 'earn' }
+        {
+          date: today,
+          desc: 'Welcome Member Sign-Up Bonus',
+          points: 100,
+          type: 'earn'
+        }
       ],
+
       vouchers: []
     }
   };
@@ -920,27 +942,46 @@ function handleSignupSubmit(e) {
   accounts.push(newAccount);
   saveStoredAccounts(accounts);
 
-  showToast('Welcome to The Coffee Lab, ' + fullName + '! 100 Welcome Points added to your profile.', 'success');
+  showToast(
+    'Welcome to The Coffee Lab, ' + fullName +
+    '! 100 Welcome Points added to your profile.',
+    'success'
+  );
 
   setCurrentUser(newAccount);
 }
 
 function quickLogin(role) {
   const accounts = getStoredAccounts();
+
   if (role === 'guest') {
     loginAsGuest();
+
   } else if (role === 'member') {
-    const memberAcc = accounts.find(a => a.username === 'jordan') || DEFAULT_ACCOUNTS[2];
+    const memberAcc =
+      accounts.find(a => a.username === 'jordan') || DEFAULT_ACCOUNTS[2];
+
     memberAcc.role = 'member';
     setCurrentUser(memberAcc);
-    showToast('Signed in as Member: Jordan Hayes (340 Loyalty Points)', 'success');
+
+    showToast(
+      'Signed in as Member: Jordan Hayes (340 Loyalty Points)',
+      'success'
+    );
+
     navigateTo('customerProfileView');
+
   } else if (role === 'cashier') {
-    const cashierAcc = accounts.find(a => a.role === 'cashier') || DEFAULT_ACCOUNTS[1];
+    const cashierAcc =
+      accounts.find(a => a.role === 'cashier') || DEFAULT_ACCOUNTS[1];
+
     setCurrentUser(cashierAcc);
     showToast('Signed in as Cashier (POS Station)', 'info');
+
   } else if (role === 'admin') {
-    const adminAcc = accounts.find(a => a.role === 'admin') || DEFAULT_ACCOUNTS[0];
+    const adminAcc =
+      accounts.find(a => a.role === 'admin') || DEFAULT_ACCOUNTS[0];
+
     setCurrentUser(adminAcc);
     showToast('Signed in as Administrator (Management Portal)', 'info');
   }
@@ -948,6 +989,7 @@ function quickLogin(role) {
 
 function loginAsGuest(guestName) {
   const guestId = 'Guest-' + Math.floor(1000 + Math.random() * 9000);
+
   const guestAcc = {
     role: 'guest',
     name: guestName || 'Guest User',
@@ -956,21 +998,33 @@ function loginAsGuest(guestName) {
     email: '',
     contact: '',
     deliveryAddress: ''
-    // Loyalty reward system is removed on guest login
+    // Loyalty reward system is removed on guest login.
   };
+
   setCurrentUser(guestAcc);
-  showToast('Signed in as Guest. Browse drinks and order without an account.', 'info');
+
+  showToast(
+    'Signed in as Guest. Browse drinks and order without an account.',
+    'info'
+  );
 }
 
 function setCurrentUser(user) {
   state.currentUser = user;
-  sessionStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(user));
+
+  sessionStorage.setItem(
+    STORAGE_KEYS.USER,
+    JSON.stringify(user)
+  );
+
   updateAuthPill();
 
   if (user.role === 'cashier') {
     navigateTo('cashierView');
+
   } else if (user.role === 'admin') {
     navigateTo('adminView');
+
   } else {
     if (state.currentView === 'authView') {
       navigateTo('guestView');
@@ -988,6 +1042,7 @@ function escapeSearchHtml(str) {
 
 function buildHeaderSearchControl() {
   const hasQuery = Boolean(guestSearchQuery);
+
   return `
     <div class="header-search-wrap" id="headerSearchWrap">
       <button type="button"
@@ -998,17 +1053,29 @@ function buildHeaderSearchControl() {
         aria-expanded="false"
         aria-label="Search menu"
         title="Search drinks &amp; pastries">
-        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="10.8" cy="10.8" r="6.8"></circle>
+          <path d="m16 16 5 5"></path>
+        </svg>
       </button>
-      <form class="header-search-popover" id="headerSearchPopover" onsubmit="submitMenuSearch(event)" hidden>
+
+      <form class="header-search-popover"
+        id="headerSearchPopover"
+        onsubmit="submitMenuSearch(event)"
+        hidden>
         <div class="header-search-field">
-          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="10.8" cy="10.8" r="6.8"></circle>
+            <path d="m16 16 5 5"></path>
+          </svg>
+
           <input type="search"
             id="headerMenuSearchInput"
             value="${escapeSearchHtml(guestSearchRawQuery)}"
             placeholder="Search drinks, pastries..."
             oninput="handleMenuSearch(this.value)"
             aria-label="Search drinks and pastries">
+
           <button type="button"
             class="header-search-clear"
             id="headerSearchClearBtn"
@@ -1023,32 +1090,44 @@ function buildHeaderSearchControl() {
 
 function toggleAccountDropdown(event) {
   if (event) event.stopPropagation();
+
   closeHeaderSearch();
+
   const dropdown = document.getElementById('customerAccountDropdown');
   const trigger = document.querySelector('.customer-account-header');
+
   if (!dropdown || !trigger) return;
+
   const isOpen = !dropdown.hidden;
   dropdown.hidden = isOpen;
+
   trigger.setAttribute('aria-expanded', String(!isOpen));
 }
 
 function closeAccountDropdown() {
   const dropdown = document.getElementById('customerAccountDropdown');
   const trigger = document.querySelector('.customer-account-header');
+
   if (dropdown) dropdown.hidden = true;
   if (trigger) trigger.setAttribute('aria-expanded', 'false');
 }
 
 function toggleHeaderSearch(event) {
   if (event) event.stopPropagation();
+
   closeAccountDropdown();
+
   const popover = document.getElementById('headerSearchPopover');
   const toggle = document.getElementById('headerSearchToggle');
   const input = document.getElementById('headerMenuSearchInput');
+
   if (!popover || !toggle) return;
+
   const willOpen = popover.hidden;
+
   popover.hidden = !willOpen;
   toggle.setAttribute('aria-expanded', String(willOpen));
+
   if (willOpen && input) {
     setTimeout(() => {
       input.focus();
@@ -1060,65 +1139,135 @@ function toggleHeaderSearch(event) {
 function closeHeaderSearch() {
   const popover = document.getElementById('headerSearchPopover');
   const toggle = document.getElementById('headerSearchToggle');
+
   if (popover) popover.hidden = true;
   if (toggle) toggle.setAttribute('aria-expanded', 'false');
 }
 
 function logout() {
   state.currentUser = null;
+
   sessionStorage.removeItem(STORAGE_KEYS.USER);
+
   updateAuthPill();
   navigateTo('authView');
+
   showToast('You have been logged out.', 'info');
 }
 
 function updateAuthPill() {
   const authPill = document.getElementById('authPillContainer');
+
   if (!authPill) return;
 
   if (!state.currentUser) {
     authPill.innerHTML = `
       ${buildHeaderSearchControl()}
-       <button class="btn btn-primary btn-sm" onclick="navigateTo('authView')">
-        Join Us! &rarr;
-      </button>
-    `;
-  } else if (state.currentUser.role === 'guest') {
-    authPill.innerHTML = `
-      ${buildHeaderSearchControl()}
-      <span class="auth-badge badge-guest">
-        <span>Guest User</span>
-      </span>
-      <button class="btn-switch-role" onclick="logout()">Exit</button>
       <button class="btn btn-primary btn-sm" onclick="navigateTo('authView')">
         Join Us! &rarr;
       </button>
     `;
-  } else if (state.currentUser.role === 'member') {
-    const points = (state.currentUser.loyalty && state.currentUser.loyalty.points) || 0;
-    const cartCount = state.guestCart ? state.guestCart.reduce((sum, i) => sum + i.qty, 0) : 0;
-    const cartLabel = cartCount === 0 ? 'Open cart — empty' : `Open cart — ${cartCount} item${cartCount === 1 ? '' : 's'}`;
+
+  } else if (state.currentUser.role === 'guest') {
     authPill.innerHTML = `
       ${buildHeaderSearchControl()}
-      <div class="customer-account-menu-wrap">
-      <button class="customer-account-header" onclick="toggleAccountDropdown(event)" aria-haspopup="true" aria-expanded="false" title="Account options">
-        <svg class="customer-account-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.5" r="4"></circle><path d="M4.5 21v-2a7.5 7.5 0 0 1 15 0v2"></path></svg>
-        <span>Hi, ${state.currentUser.name.split(' ')[0]}</span><svg class="account-chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="m2 4 4 4 4-4"></path></svg>
+
+      <span class="auth-badge badge-guest">
+        <span>Guest User</span>
+      </span>
+
+      <button class="btn-switch-role" onclick="logout()">Exit</button>
+
+      <button class="btn btn-primary btn-sm" onclick="navigateTo('authView')">
+        Join Us! &rarr;
       </button>
-      <div class="customer-account-dropdown" id="customerAccountDropdown" hidden>
-        <button type="button" onclick="navigateTo('customerProfileView'); closeAccountDropdown();">My Profile</button>
-        <button type="button" onclick="navigateTo('guestView'); switchGuestSubView('orders'); closeAccountDropdown();">My Orders &amp; Receipts</button>
-        <button type="button" class="account-signout-option" onclick="logout()">Sign Out</button>
-      </div>
-      </div>
-      <button class="nav-link cart-icon-button ${((state.currentView === 'guestView' && state.guestSubView === 'cart') ? 'active' : '')}" onclick="navigateTo('guestView'); switchGuestSubView('cart');" aria-label="${cartLabel}" title="${cartLabel}">
-        <svg class="cart-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 3h2.2l2.1 12.1a2 2 0 0 0 2 1.7h9.1a2 2 0 0 0 1.9-1.4L22 8H6"></path><circle cx="9.5" cy="20" r="1.2"></circle><circle cx="18" cy="20" r="1.2"></circle></svg>
-        <span class="cart-icon-badge ${cartCount === 0 ? 'is-empty' : ''}">${cartCount === 0 ? '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v10M1 6h10"></path></svg>' : cartCount}</span>
-      </button>
-      <button class="btn-switch-role customer-header-logout" onclick="logout()">Log Out</button>
     `;
+
+  } else if (state.currentUser.role === 'member') {
+    const points =
+      (state.currentUser.loyalty && state.currentUser.loyalty.points) || 0;
+
+    const cartCount = state.guestCart
+      ? state.guestCart.reduce((sum, i) => sum + i.qty, 0)
+      : 0;
+
+    const cartLabel = cartCount === 0
+      ? 'Open cart — empty'
+      : `Open cart — ${cartCount} item${cartCount === 1 ? '' : 's'}`;
+
+    authPill.innerHTML = `
+      ${buildHeaderSearchControl()}
+
+      <div class="customer-account-menu-wrap">
+        <button class="customer-account-header"
+          onclick="toggleAccountDropdown(event)"
+          aria-haspopup="true"
+          aria-expanded="false"
+          title="Account options">
+
+          <svg class="customer-account-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="7.5" r="4"></circle>
+            <path d="M4.5 21v-2a7.5 7.5 0 0 1 15 0v2"></path>
+          </svg>
+
+          <span>Hi, ${state.currentUser.name.split(' ')[0]}</span>
+
+          <svg class="account-chevron" viewBox="0 0 12 12" aria-hidden="true">
+            <path d="m2 4 4 4 4-4"></path>
+          </svg>
+        </button>
+
+        <div class="customer-account-dropdown" id="customerAccountDropdown" hidden>
+          <button type="button"
+            onclick="navigateTo('customerProfileView'); closeAccountDropdown();">
+            My Profile
+          </button>
+
+          <button type="button"
+            onclick="navigateTo('guestView'); switchGuestSubView('orders'); closeAccountDropdown();">
+            My Orders &amp; Receipts
+          </button>
+
+          <button type="button"
+            class="account-signout-option"
+            onclick="logout()">
+            Sign Out
+          </button>
+        </div>
+      </div>
+
+      <button class="nav-link cart-icon-button ${
+        (state.currentView === 'guestView' && state.guestSubView === 'cart')
+          ? 'active'
+          : ''
+      }"
+        onclick="navigateTo('guestView'); switchGuestSubView('cart');"
+        aria-label="${cartLabel}"
+        title="${cartLabel}">
+
+        <svg class="cart-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M2.5 3h2.2l2.1 12.1a2 2 0 0 0 2 1.7h9.1a2 2 0 0 0 1.9-1.4L22 8H6"></path>
+          <circle cx="9.5" cy="20" r="1.2"></circle>
+          <circle cx="18" cy="20" r="1.2"></circle>
+        </svg>
+
+        <span class="cart-icon-badge ${cartCount === 0 ? 'is-empty' : ''}">
+          ${
+            cartCount === 0
+              ? '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v10M1 6h10"></path></svg>'
+              : cartCount
+          }
+        </span>
+      </button>
+
+      <button class="btn-switch-role customer-header-logout" onclick="logout()">
+        Log Out
+      </button>
+    `;
+
   } else {
     let roleBadgeClass = 'badge-guest';
+
     if (state.currentUser.role === 'cashier') {
       roleBadgeClass = 'badge-cashier';
     } else if (state.currentUser.role === 'admin') {
@@ -1129,7 +1278,10 @@ function updateAuthPill() {
       <span class="auth-badge ${roleBadgeClass}">
         <span>${state.currentUser.name}</span>
       </span>
-      <button class="btn-switch-role" onclick="logout()">Log Out / Switch</button>
+
+      <button class="btn-switch-role" onclick="logout()">
+        Log Out / Switch
+      </button>
     `;
   }
 
@@ -1138,6 +1290,7 @@ function updateAuthPill() {
 
 function updateRoleNav() {
   const roleNav = document.getElementById('roleNav');
+
   if (!roleNav) return;
 
   const authPill = document.getElementById('authPillContainer');
@@ -1145,79 +1298,174 @@ function updateRoleNav() {
 
   // Hide navigation and header buttons on the login landing page.
   roleNav.style.display = isAuthLanding ? 'none' : '';
+
   if (authPill) {
     authPill.style.display = isAuthLanding ? 'none' : '';
   }
 
   roleNav.classList.remove('admin-only-nav');
 
-  const cartCount = state.guestCart ? state.guestCart.reduce((sum, i) => sum + i.qty, 0) : 0;
-  const cartLabel = cartCount === 0 ? 'Open cart — empty' : `Open cart — ${cartCount} item${cartCount === 1 ? '' : 's'}`;
+  const cartCount = state.guestCart
+    ? state.guestCart.reduce((sum, i) => sum + i.qty, 0)
+    : 0;
+
+  const cartLabel = cartCount === 0
+    ? 'Open cart — empty'
+    : `Open cart — ${cartCount} item${cartCount === 1 ? '' : 's'}`;
 
   // Keep the customer header cart badge synchronized after every cart change.
-  // The cart button lives in the account/header area, not inside roleNav.
   const headerCartButton = document.querySelector('.cart-icon-button');
-  const headerCartBadge = headerCartButton && headerCartButton.querySelector('.cart-icon-badge');
+  const headerCartBadge = headerCartButton &&
+    headerCartButton.querySelector('.cart-icon-badge');
+
   if (headerCartButton && headerCartBadge) {
     headerCartButton.setAttribute('aria-label', cartLabel);
     headerCartButton.setAttribute('title', cartLabel);
+
     headerCartBadge.classList.toggle('is-empty', cartCount === 0);
+
     headerCartBadge.innerHTML = cartCount === 0
       ? '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v10M1 6h10"/></svg>'
       : String(cartCount);
   }
+
   const cartButton = `
-      <button class="nav-link cart-icon-button ${(state.currentView === 'guestView' && state.guestSubView === 'cart') ? 'active' : ''}" onclick="navigateTo('guestView'); switchGuestSubView('cart');" aria-label="${cartLabel}" title="${cartLabel}">
-        <svg class="cart-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 3h2.2l2.1 12.1a2 2 0 0 0 2 1.7h9.1a2 2 0 0 0 1.9-1.4L22 8H6"/><circle cx="9.5" cy="20" r="1.2"/><circle cx="18" cy="20" r="1.2"/></svg>
-        <span class="cart-icon-badge ${cartCount === 0 ? 'is-empty' : ''}">${cartCount === 0 ? '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v10M1 6h10"/></svg>' : cartCount}</span>
-      </button>`;
+    <button class="nav-link cart-icon-button ${
+      (state.currentView === 'guestView' && state.guestSubView === 'cart')
+        ? 'active'
+        : ''
+    }"
+      onclick="navigateTo('guestView'); switchGuestSubView('cart');"
+      aria-label="${cartLabel}"
+      title="${cartLabel}">
+
+      <svg class="cart-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+        <path d="M2.5 3h2.2l2.1 12.1a2 2 0 0 0 2 1.7h9.1a2 2 0 0 0 1.9-1.4L22 8H6"/>
+        <circle cx="9.5" cy="20" r="1.2"/>
+        <circle cx="18" cy="20" r="1.2"/>
+      </svg>
+
+      <span class="cart-icon-badge ${cartCount === 0 ? 'is-empty' : ''}">
+        ${
+          cartCount === 0
+            ? '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v10M1 6h10"/></svg>'
+            : cartCount
+        }
+      </span>
+    </button>
+  `;
+
   const guestSubNav = document.getElementById('guestSubNav');
   const resLoginHint = document.getElementById('resLoginHint');
 
-  // Helper: show hint when user is NOT a member
-  const isMember = state.currentUser && state.currentUser.role === 'member';
-  if (resLoginHint) resLoginHint.style.display = isMember ? 'none' : 'block';
+  // Helper: show hint when user is NOT a member.
+  const isMember = state.currentUser &&
+    state.currentUser.role === 'member';
+
+  if (resLoginHint) {
+    resLoginHint.style.display = isMember ? 'none' : 'block';
+  }
 
   if (!state.currentUser) {
     // PUBLIC / NOT LOGGED IN:
-    // Show Home, About, Reservations, and Menu & Order
-    // Cart tab and My Orders tab are hidden until a guest or member logs in
+    // Show Home, About, Reservations, and Menu.
     roleNav.innerHTML = `
-      <button class="nav-link ${state.currentView === 'homeAboutView' ? 'active' : ''}" onclick="navigateTo('homeAboutView')">Home</button>
-      <button class="nav-link ${state.currentView === 'aboutView' ? 'active' : ''}" onclick="navigateTo('aboutView')">About</button>
-      <button class="nav-link ${reservationNavActive ? 'active' : ''}" onclick="scrollToReservation()">Reservations</button>
-      <button class="nav-link ${state.currentView === 'guestView' ? 'active' : ''}" onclick="navigateTo('guestView'); switchGuestSubView('menu');">Menu</button>
+      <button class="nav-link ${
+        state.currentView === 'homeAboutView' ? 'active' : ''
+      }" onclick="navigateTo('homeAboutView')">Home</button>
+
+      <button class="nav-link ${
+        state.currentView === 'aboutView' ? 'active' : ''
+      }" onclick="navigateTo('aboutView')">About</button>
+
+      <button class="nav-link ${
+        reservationNavActive ? 'active' : ''
+      }" onclick="scrollToReservation()">Reservations</button>
+
+      <button class="nav-link ${
+        state.currentView === 'guestView' ? 'active' : ''
+      }" onclick="navigateTo('guestView'); switchGuestSubView('menu');">
+        Menu
+      </button>
     `;
+
     if (guestSubNav) guestSubNav.style.display = 'none';
-   } else if (state.currentUser.role === 'guest') {
+
+  } else if (state.currentUser.role === 'guest') {
     // GUEST LOGGED IN: No My Orders navigation button.
     roleNav.innerHTML = `
-      <button class="nav-link ${state.currentView === 'homeAboutView' ? 'active' : ''}" onclick="navigateTo('homeAboutView')">Home</button>
-      <button class="nav-link ${state.currentView === 'aboutView' ? 'active' : ''}" onclick="navigateTo('aboutView')">About</button>
-      <button class="nav-link ${reservationNavActive ? 'active' : ''}" onclick="scrollToReservation()">Reservations</button>
-      <button class="nav-link ${(state.currentView === 'guestView' && state.guestSubView === 'menu') ? 'active' : ''}" onclick="navigateTo('guestView'); switchGuestSubView('menu');">Menu</button>
+      <button class="nav-link ${
+        state.currentView === 'homeAboutView' ? 'active' : ''
+      }" onclick="navigateTo('homeAboutView')">Home</button>
+
+      <button class="nav-link ${
+        state.currentView === 'aboutView' ? 'active' : ''
+      }" onclick="navigateTo('aboutView')">About</button>
+
+      <button class="nav-link ${
+        reservationNavActive ? 'active' : ''
+      }" onclick="scrollToReservation()">Reservations</button>
+
+      <button class="nav-link ${
+        (state.currentView === 'guestView' && state.guestSubView === 'menu')
+          ? 'active'
+          : ''
+      }" onclick="navigateTo('guestView'); switchGuestSubView('menu');">
+        Menu
+      </button>
     `;
+
     if (guestSubNav) guestSubNav.style.display = 'flex';
+
   } else if (state.currentUser.role === 'member') {
-    // REGISTERED CUSTOMER (MEMBER) LOGGED IN:
-    // Cart button is displayed; My Orders is available in the account dropdown
+    // REGISTERED CUSTOMER:
+    // My Orders is available in the account dropdown.
     roleNav.innerHTML = `
-      <button class="nav-link ${state.currentView === 'homeAboutView' ? 'active' : ''}" onclick="navigateTo('homeAboutView')">Home</button>
-      <button class="nav-link ${state.currentView === 'aboutView' ? 'active' : ''}" onclick="navigateTo('aboutView')">About</button>
-      <button class="nav-link ${reservationNavActive ? 'active' : ''}" onclick="scrollToReservation()">Reservations</button>
-      <button class="nav-link ${(state.currentView === 'guestView' && state.guestSubView === 'menu') ? 'active' : ''}" onclick="navigateTo('guestView'); switchGuestSubView('menu');">Menu</button>
+      <button class="nav-link ${
+        state.currentView === 'homeAboutView' ? 'active' : ''
+      }" onclick="navigateTo('homeAboutView')">Home</button>
+
+      <button class="nav-link ${
+        state.currentView === 'aboutView' ? 'active' : ''
+      }" onclick="navigateTo('aboutView')">About</button>
+
+      <button class="nav-link ${
+        reservationNavActive ? 'active' : ''
+      }" onclick="scrollToReservation()">Reservations</button>
+
+      <button class="nav-link ${
+        (state.currentView === 'guestView' && state.guestSubView === 'menu')
+          ? 'active'
+          : ''
+      }" onclick="navigateTo('guestView'); switchGuestSubView('menu');">
+        Menu
+      </button>
     `;
+
     if (guestSubNav) guestSubNav.style.display = 'flex';
+
   } else if (state.currentUser.role === 'cashier') {
     roleNav.innerHTML = `
-      <button class="nav-link ${state.currentView === 'cashierView' ? 'active' : ''}" onclick="navigateTo('cashierView'); switchCashierSubTab('register');">Dashboard / POS Register</button>
+      <button class="nav-link ${
+        state.currentView === 'cashierView' ? 'active' : ''
+      }" onclick="navigateTo('cashierView'); switchCashierSubTab('register');">
+        Dashboard / POS Register
+      </button>
     `;
+
     if (guestSubNav) guestSubNav.style.display = 'none';
+
   } else if (state.currentUser.role === 'admin') {
     roleNav.classList.add('admin-only-nav');
+
     roleNav.innerHTML = `
-      <button class="nav-link ${state.currentView === 'adminView' ? 'active' : ''}" onclick="navigateTo('adminView'); switchAdminTab('menu');">Dashboard</button>
+      <button class="nav-link ${
+        state.currentView === 'adminView' ? 'active' : ''
+      }" onclick="navigateTo('adminView'); switchAdminTab('menu');">
+        Dashboard
+      </button>
     `;
+
     if (guestSubNav) guestSubNav.style.display = 'none';
   }
 }
@@ -1263,14 +1511,25 @@ function setStaffModalRole(role) {
   if (role === 'admin') {
     adminTab.classList.add('active');
     cashierTab.classList.remove('active');
-    hintText.innerHTML = 'Demo Account: <strong>admin</strong> / <code>admin123</code>';
-    submitBtn.textContent = 'Sign In to Administrator Portal \u2192';
+
+    hintText.innerHTML =
+      'Demo Account: <strong>admin</strong> / <code>admin123</code>';
+
+    submitBtn.textContent =
+      'Sign In to Administrator Portal \u2192';
+
     userInput.placeholder = 'e.g. admin';
+
   } else {
     cashierTab.classList.add('active');
     adminTab.classList.remove('active');
-    hintText.innerHTML = 'Demo Account: <strong>cashier</strong> / <code>cashier123</code>';
-    submitBtn.textContent = 'Sign In to Cashier Register \u2192';
+
+    hintText.innerHTML =
+      'Demo Account: <strong>cashier</strong> / <code>cashier123</code>';
+
+    submitBtn.textContent =
+      'Sign In to Cashier Register \u2192';
+
     userInput.placeholder = 'e.g. cashier';
   }
 
@@ -1280,18 +1539,27 @@ function setStaffModalRole(role) {
 
 function autoFillStaffDemo() {
   const role = document.getElementById('staffRoleInput').value;
+
   document.getElementById('staffUsername').value = role;
-  document.getElementById('staffPassword').value = role === 'admin' ? 'admin123' : 'cashier123';
-  showToast('Auto-filled ' + role.toUpperCase() + ' demo credentials.', 'info');
+
+  document.getElementById('staffPassword').value =
+    role === 'admin' ? 'admin123' : 'cashier123';
+
+  showToast(
+    'Auto-filled ' + role.toUpperCase() + ' demo credentials.',
+    'info'
+  );
 }
 
 function handleStaffLoginSubmit(e) {
   e.preventDefault();
+
   const username = document.getElementById('staffUsername').value.trim();
   const password = document.getElementById('staffPassword').value.trim();
   const targetRole = document.getElementById('staffRoleInput').value;
 
   const accounts = getStoredAccounts();
+
   const account = accounts.find(a =>
     a.username.toLowerCase() === username.toLowerCase() &&
     a.password === password &&
@@ -1300,15 +1568,25 @@ function handleStaffLoginSubmit(e) {
 
   if (account) {
     closeStaffLoginModal();
+
     setCurrentUser({
       role: account.role,
       name: account.name,
       id: account.username,
       email: account.email
     });
-    showToast('Staff access verified for ' + targetRole.toUpperCase() + '.', 'success');
+
+    showToast(
+      'Staff access verified for ' + targetRole.toUpperCase() + '.',
+      'success'
+    );
+
   } else {
-    showToast('Invalid credentials for ' + targetRole.toUpperCase() + '. Click "Auto-Fill Demo" to test.', 'error');
+    showToast(
+      'Invalid credentials for ' + targetRole.toUpperCase() +
+      '. Click "Auto-Fill Demo" to test.',
+      'error'
+    );
   }
 }
 
@@ -1319,15 +1597,19 @@ function handleStaffLoginSubmit(e) {
 function handleReservationSubmit(e) {
   e.preventDefault();
 
-  // Only registered members may confirm and book a table reservation
+  // Only registered members may confirm and book a table reservation.
   if (!state.currentUser || state.currentUser.role !== 'member') {
-    showToast('Please sign in as a registered member to confirm a table reservation.', 'info');
+    showToast(
+      'Please sign in as a registered member to confirm a table reservation.',
+      'info'
+    );
+
     navigateTo('authView');
     return;
   }
 
   const date = document.getElementById('resDate').value;
-  const time = document.getElementById('resTime').value;
+    const time = document.getElementById('resTime').value;
   const guests = document.getElementById('resGuests').value;
   const name = document.getElementById('resName').value.trim();
   const email = document.getElementById('resEmail').value.trim();
@@ -1350,9 +1632,13 @@ function handleReservationSubmit(e) {
   reservations.unshift(newRes);
   saveStoredReservations(reservations);
 
-  showToast('Table confirmed: Reservation #' + newRes.id + ' for ' + name, 'success');
+  showToast(
+    'Table confirmed: Reservation #' + newRes.id + ' for ' + name,
+    'success'
+  );
 
   document.getElementById('resSpecialNotes').value = '';
+
   renderMyReservations();
   renderCashierReservations();
   renderAdminReservationsTable();
@@ -1362,11 +1648,15 @@ function handleReservationSubmit(e) {
 function renderMyReservations() {
   const container = document.getElementById('myReservationsList');
   const countBadge = document.getElementById('myReservationsCount');
+
   if (!container) return;
 
   const reservations = getStoredReservations();
   const activeRes = reservations.filter(r => r.status !== 'Cancelled');
-  if (countBadge) countBadge.textContent = `${activeRes.length} Active`;
+
+  if (countBadge) {
+    countBadge.textContent = `${activeRes.length} Active`;
+  }
 
   if (activeRes.length === 0) {
     container.innerHTML = `
@@ -1384,13 +1674,23 @@ function renderMyReservations() {
         <span class="res-code">#${r.id}</span>
         <span class="order-status-badge status-confirmed">${r.status}</span>
       </div>
+
       <div class="res-ticket-details">
         <strong>${r.date} &bull; ${r.time}</strong> (${r.guests} Guests)<br>
         Name: ${r.name} &bull; <small>${r.phone}</small>
-        ${r.notes ? `<div style="color:#b86d29; font-size:0.75rem;">Note: ${r.notes}</div>` : ''}
+
+        ${
+          r.notes
+            ? `<div style="color:#b86d29; font-size:0.75rem;">Note: ${r.notes}</div>`
+            : ''
+        }
       </div>
+
       <div class="res-ticket-actions">
-        <button class="btn btn-outline btn-sm" onclick="cancelReservation('${r.id}')">Cancel Booking</button>
+        <button class="btn btn-outline btn-sm"
+          onclick="cancelReservation('${r.id}')">
+          Cancel Booking
+        </button>
       </div>
     </div>
   `).join('');
@@ -1400,10 +1700,16 @@ function cancelReservation(resId) {
   if (confirm(`Are you sure you want to cancel reservation #${resId}?`)) {
     const reservations = getStoredReservations();
     const target = reservations.find(r => r.id === resId);
+
     if (target) {
       target.status = 'Cancelled';
       saveStoredReservations(reservations);
-      showToast('Reservation #' + resId + ' has been cancelled.', 'info');
+
+      showToast(
+        'Reservation #' + resId + ' has been cancelled.',
+        'info'
+      );
+
       renderMyReservations();
       renderCashierReservations();
       renderAdminReservationsTable();
@@ -1415,10 +1721,16 @@ function cancelReservation(resId) {
 function markReservationSeated(resId) {
   const reservations = getStoredReservations();
   const target = reservations.find(r => r.id === resId);
+
   if (target) {
     target.status = 'Seated';
     saveStoredReservations(reservations);
-    showToast('Party for #' + resId + ' (' + target.name + ') marked as Seated.', 'success');
+
+    showToast(
+      'Party for #' + resId + ' (' + target.name + ') marked as Seated.',
+      'success'
+    );
+
     renderCashierReservations();
     renderAdminReservationsTable();
   }
@@ -1426,11 +1738,19 @@ function markReservationSeated(resId) {
 
 function renderCashierReservations() {
   const tbody = document.getElementById('cashierReservationsTableBody');
+
   if (!tbody) return;
 
   const reservations = getStoredReservations();
+
   if (reservations.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:#9c8879;">No reservations on file.</td></tr>';
+    tbody.innerHTML = `
+      <tr>
+        <td colspan="7" style="text-align:center; color:#9c8879;">
+          No reservations on file.
+        </td>
+      </tr>
+    `;
     return;
   }
 
@@ -1438,16 +1758,32 @@ function renderCashierReservations() {
     <tr>
       <td><strong>#${r.id}</strong></td>
       <td>${r.date} @ ${r.time}</td>
-      <td><strong>${r.name}</strong><br><small>${r.phone}</small></td>
-      <td>${r.guests} guests</td>
-      <td><small style="color:#786554;">${r.notes || '-'}</small></td>
-      <td><span class="order-status-badge status-${r.status.toLowerCase()}">${r.status}</span></td>
       <td>
-        ${r.status === 'Confirmed' ? `
-          <button class="btn btn-primary btn-sm" onclick="markReservationSeated('${r.id}')">Seat Party</button>
-        ` : `
-          <small class="text-muted">${r.status}</small>
-        `}
+        <strong>${r.name}</strong><br>
+        <small>${r.phone}</small>
+      </td>
+      <td>${r.guests} guests</td>
+      <td>
+        <small style="color:#786554;">${r.notes || '-'}</small>
+      </td>
+      <td>
+        <span class="order-status-badge status-${r.status.toLowerCase()}">
+          ${r.status}
+        </span>
+      </td>
+      <td>
+        ${
+          r.status === 'Confirmed'
+            ? `
+              <button class="btn btn-primary btn-sm"
+                onclick="markReservationSeated('${r.id}')">
+                Seat Party
+              </button>
+            `
+            : `
+              <small class="text-muted">${r.status}</small>
+            `
+        }
       </td>
     </tr>
   `).join('');
@@ -1455,11 +1791,19 @@ function renderCashierReservations() {
 
 function renderAdminReservationsTable() {
   const tbody = document.getElementById('adminReservationsTableBody');
+
   if (!tbody) return;
 
   const reservations = getStoredReservations();
+
   if (reservations.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="8" style="text-align:center; color:#9c8879;">No reservations booked yet.</td></tr>';
+    tbody.innerHTML = `
+      <tr>
+        <td colspan="8" style="text-align:center; color:#9c8879;">
+          No reservations booked yet.
+        </td>
+      </tr>
+    `;
     return;
   }
 
@@ -1470,15 +1814,31 @@ function renderAdminReservationsTable() {
       <td><strong>${r.name}</strong></td>
       <td>${r.email}<br><small>${r.phone}</small></td>
       <td>${r.guests} Guests</td>
-      <td><span class="order-status-badge status-${r.status.toLowerCase()}">${r.status}</span></td>
+      <td>
+        <span class="order-status-badge status-${r.status.toLowerCase()}">
+          ${r.status}
+        </span>
+      </td>
       <td>
         <div style="display: flex; gap: 0.35rem;">
-          ${r.status === 'Confirmed' ? `
-            <button class="btn btn-secondary btn-sm" onclick="markReservationSeated('${r.id}')">Seat</button>
-            <button class="btn btn-outline btn-sm" style="color:var(--danger); border-color:var(--danger);" onclick="cancelReservation('${r.id}')">Cancel</button>
-          ` : `
-            <small class="text-muted">${r.status}</small>
-          `}
+          ${
+            r.status === 'Confirmed'
+              ? `
+                <button class="btn btn-secondary btn-sm"
+                  onclick="markReservationSeated('${r.id}')">
+                  Seat
+                </button>
+
+                <button class="btn btn-outline btn-sm"
+                  style="color:var(--danger); border-color:var(--danger);"
+                  onclick="cancelReservation('${r.id}')">
+                  Cancel
+                </button>
+              `
+              : `
+                <small class="text-muted">${r.status}</small>
+              `
+          }
         </div>
       </td>
     </tr>
@@ -1494,9 +1854,16 @@ let guestSearchQuery = '';
 let guestSearchRawQuery = '';
 
 function switchGuestSubView(viewName, btnEl) {
-  // Guard: Cart and Orders are only accessible when a user is logged in (guest or member)
-  if ((viewName === 'cart' || viewName === 'orders') && !state.currentUser) {
-    showToast('Please sign in or continue as a guest to access this feature.', 'info');
+  // Cart and Orders are only accessible when a user is logged in.
+  if (
+    (viewName === 'cart' || viewName === 'orders') &&
+    !state.currentUser
+  ) {
+    showToast(
+      'Please sign in or continue as a guest to access this feature.',
+      'info'
+    );
+
     navigateTo('authView');
     return;
   }
@@ -1507,26 +1874,45 @@ function switchGuestSubView(viewName, btnEl) {
   const cartView = document.getElementById('guestCartView');
   const ordersView = document.getElementById('guestOrdersView');
 
-  if (menuView) menuView.classList.toggle('active', viewName === 'menu');
-  if (cartView) cartView.classList.toggle('active', viewName === 'cart');
-  if (ordersView) ordersView.classList.toggle('active', viewName === 'orders');
+  if (menuView) {
+    menuView.classList.toggle('active', viewName === 'menu');
+  }
+
+  if (cartView) {
+    cartView.classList.toggle('active', viewName === 'cart');
+  }
+
+  if (ordersView) {
+    ordersView.classList.toggle('active', viewName === 'orders');
+  }
 
   const btnMenu = document.getElementById('subTabMenu');
   const btnCart = document.getElementById('subTabCart');
   const btnOrders = document.getElementById('subTabOrders');
 
-  // The Drink & Pastry Menu sub-navigation button should only be visible
-  // while the customer is viewing the menu, not their cart or order history.
-  if (btnMenu) btnMenu.style.display = viewName === 'menu' ? '' : 'none';
+  // Show the menu sub-navigation button only while viewing the menu.
+  if (btnMenu) {
+    btnMenu.style.display = viewName === 'menu' ? '' : 'none';
+  }
 
-  if (btnMenu) btnMenu.classList.toggle('active', viewName === 'menu');
-  if (btnCart) btnCart.classList.toggle('active', viewName === 'cart');
-  if (btnOrders) btnOrders.classList.toggle('active', viewName === 'orders');
+  if (btnMenu) {
+    btnMenu.classList.toggle('active', viewName === 'menu');
+  }
+
+  if (btnCart) {
+    btnCart.classList.toggle('active', viewName === 'cart');
+  }
+
+  if (btnOrders) {
+    btnOrders.classList.toggle('active', viewName === 'orders');
+  }
 
   if (viewName === 'cart') {
     renderDedicatedCart();
+
   } else if (viewName === 'orders') {
     renderGuestOrders();
+
   } else if (viewName === 'menu') {
     renderGuestMenu();
     updateGuestCartUI();
@@ -1537,8 +1923,13 @@ function switchGuestSubView(viewName, btnEl) {
 
 function filterMenuCategory(cat, btnEl) {
   guestFilterCategory = cat;
-  document.querySelectorAll('#categoryFilterBar .tab-btn').forEach(b => b.classList.remove('active'));
+
+  document.querySelectorAll('#categoryFilterBar .tab-btn').forEach(b => {
+    b.classList.remove('active');
+  });
+
   btnEl.classList.add('active');
+
   renderGuestMenu();
 }
 
@@ -1552,47 +1943,85 @@ function handleMenuSearch(val) {
 
   const toggle = document.getElementById('headerSearchToggle');
   const clearBtn = document.getElementById('headerSearchClearBtn');
-  if (toggle) toggle.classList.toggle('has-query', Boolean(guestSearchQuery));
-  if (clearBtn) clearBtn.hidden = !guestSearchQuery;
+
+  if (toggle) {
+    toggle.classList.toggle('has-query', Boolean(guestSearchQuery));
+  }
+
+  if (clearBtn) {
+    clearBtn.hidden = !guestSearchQuery;
+  }
 
   if (guestSearchQuery && guestFilterCategory !== 'all') {
     guestFilterCategory = 'all';
-    const filterButtons = document.querySelectorAll('#categoryFilterBar .tab-btn');
-    filterButtons.forEach((btn, idx) => btn.classList.toggle('active', idx === 0));
+
+    const filterButtons = document.querySelectorAll(
+      '#categoryFilterBar .tab-btn'
+    );
+
+    filterButtons.forEach((btn, idx) => {
+      btn.classList.toggle('active', idx === 0);
+    });
   }
 
   if (state.currentView !== 'guestView') {
     navigateTo('guestView');
   }
+
   if (state.guestSubView !== 'menu') {
     switchGuestSubView('menu');
     return;
   }
+
   renderGuestMenu();
 }
 
 function submitMenuSearch(event) {
   if (event) event.preventDefault();
+
   const input = document.getElementById('headerMenuSearchInput');
-  if (input) handleMenuSearch(input.value);
+
+  if (input) {
+    handleMenuSearch(input.value);
+  }
+
   closeHeaderSearch();
+
   const grid = document.getElementById('guestMenuGrid');
-  if (grid) grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+  if (grid) {
+    grid.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start'
+    });
+  }
 }
 
 function clearMenuSearch() {
   guestSearchRawQuery = '';
   guestSearchQuery = '';
+
   const input = document.getElementById('headerMenuSearchInput');
   const popover = document.getElementById('headerSearchPopover');
   const toggle = document.getElementById('headerSearchToggle');
   const clearBtn = document.getElementById('headerSearchClearBtn');
+
   if (input) {
     input.value = '';
-    if (popover && !popover.hidden) input.focus();
+
+    if (popover && !popover.hidden) {
+      input.focus();
+    }
   }
-  if (toggle) toggle.classList.remove('has-query');
-  if (clearBtn) clearBtn.hidden = true;
+
+  if (toggle) {
+    toggle.classList.remove('has-query');
+  }
+
+  if (clearBtn) {
+    clearBtn.hidden = true;
+  }
+
   if (state.currentView === 'guestView') {
     renderGuestMenu();
   }
@@ -1600,29 +2029,51 @@ function clearMenuSearch() {
 
 function renderGuestMenu() {
   const container = document.getElementById('guestMenuGrid');
+
   if (!container) return;
 
   const menu = getStoredMenu();
+
   // Only display guest-facing menu cards that have a product picture.
   const filtered = menu.filter(item => {
     if (!item || !item.image || !item.name) return false;
-    const matchesCategory = (guestFilterCategory === 'all') || (item.category === guestFilterCategory);
+
+    const matchesCategory =
+      guestFilterCategory === 'all' ||
+      item.category === guestFilterCategory;
+
     const searchableName = String(item.name || '').toLowerCase();
     const searchableDescription = String(item.description || '').toLowerCase();
     const searchableCategory = String(item.category || '').toLowerCase();
-    const matchesSearch = searchableName.includes(guestSearchQuery) ||
-                          searchableDescription.includes(guestSearchQuery) ||
-                          searchableCategory.includes(guestSearchQuery);
+
+    const matchesSearch =
+      searchableName.includes(guestSearchQuery) ||
+      searchableDescription.includes(guestSearchQuery) ||
+      searchableCategory.includes(guestSearchQuery);
+
     return matchesCategory && matchesSearch;
   });
 
-  filtered.sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }));
+  filtered.sort((a, b) =>
+    a.name.localeCompare(b.name, undefined, { sensitivity: 'base' })
+  );
 
   const activeSearchBanner = guestSearchQuery
-    ? `<div class="menu-search-active-banner" style="grid-column: 1 / -1;">
-         <span>Showing results for <strong>&ldquo;${escapeSearchHtml(guestSearchRawQuery)}&rdquo;</strong> (${filtered.length} found)</span>
-         <button type="button" class="btn btn-outline btn-sm" onclick="clearMenuSearch()">Clear Search</button>
-       </div>`
+    ? `
+      <div class="menu-search-active-banner" style="grid-column: 1 / -1;">
+        <span>
+          Showing results for
+          <strong>&ldquo;${escapeSearchHtml(guestSearchRawQuery)}&rdquo;</strong>
+          (${filtered.length} found)
+        </span>
+
+        <button type="button"
+          class="btn btn-outline btn-sm"
+          onclick="clearMenuSearch()">
+          Clear Search
+        </button>
+      </div>
+    `
     : '';
 
   if (filtered.length === 0) {
@@ -1632,29 +2083,56 @@ function renderGuestMenu() {
         <p>Try clearing filters or search terms.</p>
       </div>
     `;
+
     return;
   }
 
   const categoryHeading = guestFilterCategory !== 'all'
-    ? `<div class="menu-category-group-heading" style="grid-column: 1 / -1; margin: 0 0 4px;">
-         <h3 style="margin: 0; color: #49372C; font-family: var(--font-serif); font-size: 1.5rem;">${guestFilterCategory}</h3>
-         <p style="margin: 6px 0 0; color: #8C5A3C;">${filtered.length} item${filtered.length === 1 ? '' : 's'} in this category</p>
-       </div>`
+    ? `
+      <div class="menu-category-group-heading"
+        style="grid-column: 1 / -1; margin: 0 0 4px;">
+
+        <h3 style="margin: 0; color: #49372C; font-family: var(--font-serif); font-size: 1.5rem;">
+          ${guestFilterCategory}
+        </h3>
+
+        <p style="margin: 6px 0 0; color: #8C5A3C;">
+          ${filtered.length} item${filtered.length === 1 ? '' : 's'} in this category
+        </p>
+      </div>
+    `
     : '';
 
-    container.innerHTML = activeSearchBanner + categoryHeading + filtered.map(item => `
+  container.innerHTML = activeSearchBanner + categoryHeading + filtered.map(item => `
     <div class="menu-card ${item.inStock ? '' : 'out-of-stock'}">
       ${!item.inStock ? '<span class="out-of-stock-pill">Sold Out</span>' : ''}
-      ${item.image ? `<div class="menu-card-image-wrap"><img class="menu-card-image" src="./${item.image}" alt="${item.name}" loading="lazy" onerror="this.onerror=null;this.src='./coffee-lab-logo.jpg';this.classList.add('image-fallback');"></div>` : ''}
+
+      ${
+        item.image
+          ? `
+            <div class="menu-card-image-wrap">
+              <img class="menu-card-image"
+                src="./${item.image}"
+                alt="${item.name}"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='./coffee-lab-logo.jpg';this.classList.add('image-fallback');">
+            </div>
+          `
+          : ''
+      }
+
       <div class="menu-card-top">
         <div class="item-meta">
           <span class="item-category-tag">${item.category}</span>
           <h4>${item.name}</h4>
         </div>
       </div>
+
       <p class="item-desc">${item.description}</p>
+
       <div class="menu-card-bottom">
         <span class="item-price">₱${item.price.toFixed(2)}</span>
+
         <button class="btn btn-primary btn-sm"
           onclick="openCustomizerModal('${item.id}', 'guest')"
           ${!item.inStock ? 'disabled' : ''}>
@@ -1666,10 +2144,16 @@ function renderGuestMenu() {
 }
 
 // Guest Cart Logic
+
 function addGuestCartItem(cartItem) {
   state.guestCart.push(cartItem);
+
   updateGuestCartUI();
-  showToast('Added ' + cartItem.name + ' to cart tray.', 'success');
+
+  showToast(
+    'Added ' + cartItem.name + ' to cart tray.',
+    'success'
+  );
 }
 
 function updateGuestCartUI() {
@@ -1681,13 +2165,23 @@ function updateGuestCartUI() {
   const totalEl = document.getElementById('cartTotal');
   const checkoutBtn = document.getElementById('checkoutBtn');
 
-  const totalCount = state.guestCart.reduce((sum, i) => sum + i.qty, 0);
-  if (countBadge) countBadge.textContent = `${totalCount} item${totalCount === 1 ? '' : 's'}`;
-  if (subTabBadge) subTabBadge.textContent = totalCount;
+  const totalCount = state.guestCart.reduce(
+    (sum, i) => sum + i.qty,
+    0
+  );
 
-  // Also update dedicated cart page if present
+  if (countBadge) {
+    countBadge.textContent =
+      `${totalCount} item${totalCount === 1 ? '' : 's'}`;
+  }
+
+  if (subTabBadge) {
+    subTabBadge.textContent = totalCount;
+  }
+
+  // Also update dedicated cart page if present.
   renderDedicatedCart();
-  updateRoleNav();
+    updateRoleNav();
 
   if (!list) return;
 
@@ -1698,28 +2192,35 @@ function updateGuestCartUI() {
         <small>Select any drink or pastry to begin customizing.</small>
       </div>
     `;
+
     if (subtotalEl) subtotalEl.textContent = '₱0.00';
     if (taxEl) taxEl.textContent = '₱0.00';
     if (totalEl) totalEl.textContent = '₱0.00';
     if (checkoutBtn) checkoutBtn.disabled = true;
+
     return;
   }
 
   let subtotal = 0;
+
   list.innerHTML = state.guestCart.map((item, idx) => {
     const itemTotal = item.price * item.qty;
     subtotal += itemTotal;
+
     return `
       <div class="cart-item-row">
         <div class="cart-item-info">
           <h5>${item.name}</h5>
+
           <div class="cart-item-mods">
             ${item.size ? `Size: ${item.size}<br>` : ''}
             ${item.mods ? `${item.mods}` : ''}
           </div>
         </div>
+
         <div class="cart-item-actions">
           <span class="cart-item-price">₱${itemTotal.toFixed(2)}</span>
+
           <div class="qty-control">
             <button class="qty-btn" onclick="changeGuestCartQty(${idx}, -1)">&minus;</button>
             <span class="qty-number">${item.qty}</span>
@@ -1736,15 +2237,19 @@ function updateGuestCartUI() {
   if (subtotalEl) subtotalEl.textContent = `₱${subtotal.toFixed(2)}`;
   if (taxEl) taxEl.textContent = `₱${tax.toFixed(2)}`;
   if (totalEl) totalEl.textContent = `₱${grandTotal.toFixed(2)}`;
+
   if (checkoutBtn) checkoutBtn.disabled = false;
 }
 
 function changeGuestCartQty(idx, change) {
   if (!state.guestCart[idx]) return;
+
   state.guestCart[idx].qty += change;
+
   if (state.guestCart[idx].qty <= 0) {
     state.guestCart.splice(idx, 1);
   }
+
   updateGuestCartUI();
 }
 
@@ -1761,20 +2266,28 @@ function renderDedicatedCart() {
   if (!list) return;
 
   const totalCount = state.guestCart.reduce((sum, i) => sum + i.qty, 0);
+
   if (countSpan) countSpan.textContent = totalCount;
 
   if (state.guestCart.length === 0) {
     list.innerHTML = `
-      <div class="empty-cart-view" style="text-align: center; padding: 4rem 1.5rem; background: var(--bg-main); border: 1px dashed var(--espresso-border); border-radius: var(--radius-md);">
-        <h4 style="font-family: var(--font-serif); font-size: 1.35rem; color: var(--espresso-dark); margin-bottom: 0.5rem;">Your Cart is Empty</h4>
+      <div class="empty-cart-view"
+        style="text-align: center; padding: 4rem 1.5rem; background: var(--bg-main); border: 1px dashed var(--espresso-border); border-radius: var(--radius-md);">
+
+        <h4 style="font-family: var(--font-serif); font-size: 1.35rem; color: var(--espresso-dark); margin-bottom: 0.5rem;">
+          Your Cart is Empty
+        </h4>
+
         <p style="color: var(--text-secondary); font-size: 0.9rem; max-width: 440px; margin: 0 auto 1.5rem;">
           Explore our pour-over brew bar, artisan espresso drinks, and fresh bakery pastries to add items to your cart.
         </p>
+
         <button class="btn btn-primary" onclick="switchGuestSubView('menu')">
           Browse Coffee Menu &rarr;
         </button>
       </div>
     `;
+
     if (subtotalEl) subtotalEl.textContent = '₱0.00';
     if (taxEl) taxEl.textContent = '₱0.00';
     if (totalEl) totalEl.textContent = '₱0.00';
@@ -1783,11 +2296,18 @@ function renderDedicatedCart() {
 
     if (loyaltyCallout) {
       if (state.currentUser && state.currentUser.role === 'member') {
-        loyaltyCallout.innerHTML = `<strong>Connoisseur Member:</strong> Add drinks to earn points toward your next tier and rewards!`;
+        loyaltyCallout.innerHTML = `
+          <strong>Connoisseur Member:</strong>
+          Add drinks to earn points toward your next tier and rewards!
+        `;
       } else {
-        loyaltyCallout.innerHTML = `<strong>Guest Ordering:</strong> Sign in or create an account to earn points and apply reward vouchers.`;
+        loyaltyCallout.innerHTML = `
+          <strong>Guest Ordering:</strong>
+          Sign in or create an account to earn points and apply reward vouchers.
+        `;
       }
     }
+
     return;
   }
 
@@ -1795,25 +2315,34 @@ function renderDedicatedCart() {
   if (checkoutBtn) checkoutBtn.disabled = false;
 
   let subtotal = 0;
+
   list.innerHTML = state.guestCart.map((item, idx) => {
     const itemTotal = item.price * item.qty;
     subtotal += itemTotal;
+
     return `
       <div class="dedicated-cart-item-card">
         <div class="cart-item-left">
           <span class="cart-item-cat">${item.category || 'Specialty Coffee'}</span>
           <h4 class="cart-item-title">${item.name}</h4>
+
           <div class="cart-item-details-text">
             ${item.size ? `<span>Size: <strong>${item.size}</strong></span>` : ''}
             ${item.mods ? `<span>${item.mods}</span>` : ''}
           </div>
-          <button class="cart-item-remove-btn" onclick="removeDedicatedCartItem(${idx})">Remove</button>
+
+          <button class="cart-item-remove-btn"
+            onclick="removeDedicatedCartItem(${idx})">
+            Remove
+          </button>
         </div>
+
         <div class="cart-item-right">
           <div class="cart-item-price-col">
             <span class="cart-price-unit">₱${item.price.toFixed(2)} each</span>
             <strong class="cart-price-total">₱${itemTotal.toFixed(2)}</strong>
           </div>
+
           <div class="qty-control">
             <button class="qty-btn" onclick="changeGuestCartQty(${idx}, -1)">&minus;</button>
             <span class="qty-number">${item.qty}</span>
@@ -1834,22 +2363,34 @@ function renderDedicatedCart() {
   if (loyaltyCallout) {
     if (state.currentUser && state.currentUser.role === 'member') {
       let multiplier = 10;
-      const tier = (state.currentUser.loyalty && state.currentUser.loyalty.tier) || 'Bronze';
+
+      const tier =
+        (state.currentUser.loyalty && state.currentUser.loyalty.tier) || 'Bronze';
+
       if (tier === 'Platinum') multiplier = 20;
       else if (tier === 'Gold') multiplier = 15;
       else if (tier === 'Silver') multiplier = 12;
+
       const estPoints = Math.max(5, Math.round(grandTotal * multiplier));
+
       loyaltyCallout.innerHTML = `
         <div style="display: flex; justify-content: space-between; align-items: center;">
           <span><strong>Member Loyalty Perks:</strong> (${tier} Tier)</span>
-          <strong style="color: var(--coffee-accent); font-size: 0.9rem;">+${estPoints} pts upon checkout</strong>
+          <strong style="color: var(--coffee-accent); font-size: 0.9rem;">
+            +${estPoints} pts upon checkout
+          </strong>
         </div>
       `;
     } else {
       loyaltyCallout.innerHTML = `
         <div>
           <span><strong>Guest Ordering:</strong></span>
-          <a href="javascript:void(0)" onclick="navigateTo('authView')" style="color: var(--coffee-accent); text-decoration: underline; font-weight: 700; margin-left: 0.25rem;">Sign In or Register</a> to earn reward points on this purchase.
+          <a href="javascript:void(0)"
+            onclick="navigateTo('authView')"
+            style="color: var(--coffee-accent); text-decoration: underline; font-weight: 700; margin-left: 0.25rem;">
+            Sign In or Register
+          </a>
+          to earn reward points on this purchase.
         </div>
       `;
     }
@@ -1859,10 +2400,13 @@ function renderDedicatedCart() {
 function removeDedicatedCartItem(idx) {
   if (state.guestCart[idx]) {
     const name = state.guestCart[idx].name;
+
     state.guestCart.splice(idx, 1);
+
     updateGuestCartUI();
     renderDedicatedCart();
     updateRoleNav();
+
     showToast(`Removed ${name} from cart.`, 'info');
   }
 }
@@ -1870,9 +2414,11 @@ function removeDedicatedCartItem(idx) {
 function clearCart() {
   if (confirm('Are you sure you want to remove all items from your cart?')) {
     state.guestCart = [];
+
     updateGuestCartUI();
     renderDedicatedCart();
     updateRoleNav();
+
     showToast('Shopping cart cleared.', 'info');
   }
 }
@@ -1881,11 +2427,18 @@ function handleOrderTypeChange() {
   const typeSelect = document.getElementById('guestOrderType');
   const addrGroup = document.getElementById('guestDeliveryAddressGroup');
   const addrInput = document.getElementById('guestOrderAddress');
+
   if (!typeSelect || !addrGroup) return;
 
   if (typeSelect.value === 'Delivery') {
     addrGroup.style.display = 'block';
-    if (addrInput && state.currentUser && state.currentUser.deliveryAddress && !addrInput.value) {
+
+    if (
+      addrInput &&
+      state.currentUser &&
+      state.currentUser.deliveryAddress &&
+      !addrInput.value
+    ) {
       addrInput.value = state.currentUser.deliveryAddress;
     }
   } else {
@@ -1901,11 +2454,24 @@ function handleVoucherSelectChange() {
   const subtotalDisplay = document.getElementById('guestModalSubtotal');
   const pointsEarnedEl = document.getElementById('guestModalPointsEarned');
 
-  const subtotal = state.guestCart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+  const subtotal = state.guestCart.reduce(
+    (sum, i) => sum + (i.price * i.qty),
+    0
+  );
+
   let discount = 0;
 
-  if (select && select.value !== 'none' && state.currentUser && state.currentUser.loyalty && state.currentUser.loyalty.vouchers) {
-    const voucher = state.currentUser.loyalty.vouchers.find(v => v.code === select.value && !v.used);
+  if (
+    select &&
+    select.value !== 'none' &&
+    state.currentUser &&
+    state.currentUser.loyalty &&
+    state.currentUser.loyalty.vouchers
+  ) {
+    const voucher = state.currentUser.loyalty.vouchers.find(
+      v => v.code === select.value && !v.used
+    );
+
     if (voucher) {
       discount = Math.min(subtotal, voucher.discount);
     }
@@ -1915,24 +2481,39 @@ function handleVoucherSelectChange() {
   const tax = taxableSubtotal * 0.12;
   const finalTotal = taxableSubtotal + tax;
 
-  if (subtotalDisplay) subtotalDisplay.textContent = `₱${subtotal.toFixed(2)}`;
+  if (subtotalDisplay) {
+    subtotalDisplay.textContent = `₱${subtotal.toFixed(2)}`;
+  }
+
   if (discountRow) {
     discountRow.style.display = discount > 0 ? 'flex' : 'none';
-    if (discountEl) discountEl.textContent = `-₱${discount.toFixed(2)}`;
-  }
-  if (totalDisplay) totalDisplay.textContent = `₱${finalTotal.toFixed(2)}`;
 
-  // Calculate points earned preview based on member tier
-  const isMember = state.currentUser && state.currentUser.role === 'member';
+    if (discountEl) {
+      discountEl.textContent = `-₱${discount.toFixed(2)}`;
+    }
+  }
+
+  if (totalDisplay) {
+    totalDisplay.textContent = `₱${finalTotal.toFixed(2)}`;
+  }
+
+  // Calculate points earned preview based on member tier.
+  const isMember =
+    state.currentUser && state.currentUser.role === 'member';
+
   if (isMember) {
     let multiplier = 10;
+
     if (state.currentUser && state.currentUser.loyalty) {
       const tier = state.currentUser.loyalty.tier || 'Bronze';
+
       if (tier === 'Platinum') multiplier = 20;
       else if (tier === 'Gold') multiplier = 15;
       else if (tier === 'Silver') multiplier = 12;
     }
+
     const estPoints = Math.max(5, Math.round(finalTotal * multiplier));
+
     if (pointsEarnedEl) {
       pointsEarnedEl.textContent = `+${estPoints} Points Earned`;
       pointsEarnedEl.style.color = 'var(--coffee-accent)';
@@ -1947,6 +2528,7 @@ function handleVoucherSelectChange() {
 
 function openGuestCheckoutModal() {
   if (state.guestCart.length === 0) return;
+
   const modal = document.getElementById('guestCheckoutModal');
   const nameInput = document.getElementById('guestOrderName');
   const phoneInput = document.getElementById('guestOrderPhone');
@@ -1955,28 +2537,55 @@ function openGuestCheckoutModal() {
   const guestLoyaltyNotice = document.getElementById('guestLoyaltyNotice');
   const voucherSelect = document.getElementById('guestLoyaltyVoucherSelect');
 
-  const isMember = state.currentUser && state.currentUser.role === 'member';
+  const isMember =
+    state.currentUser && state.currentUser.role === 'member';
 
-  if (nameInput) nameInput.value = isMember ? state.currentUser.name : 'Guest Customer';
-  if (phoneInput) phoneInput.value = (isMember && state.currentUser.contact) ? state.currentUser.contact : '';
-  if (addrInput) addrInput.value = (isMember && state.currentUser.deliveryAddress) ? state.currentUser.deliveryAddress : '';
+  if (nameInput) {
+    nameInput.value = isMember ? state.currentUser.name : 'Guest Customer';
+  }
 
-  // Show voucher selection ONLY for members; guests see guest notice
+  if (phoneInput) {
+    phoneInput.value =
+      (isMember && state.currentUser.contact)
+        ? state.currentUser.contact
+        : '';
+  }
+
+  if (addrInput) {
+    addrInput.value =
+      (isMember && state.currentUser.deliveryAddress)
+        ? state.currentUser.deliveryAddress
+        : '';
+  }
+
+  // Show voucher selection only for members.
   if (voucherGroup && guestLoyaltyNotice) {
     if (isMember) {
       voucherGroup.style.display = 'block';
       guestLoyaltyNotice.style.display = 'none';
+
       if (voucherSelect) {
-        voucherSelect.innerHTML = '<option value="none">No voucher applied</option>';
-        if (state.currentUser.loyalty && state.currentUser.loyalty.vouchers) {
-          const activeVouchers = state.currentUser.loyalty.vouchers.filter(v => !v.used);
+        voucherSelect.innerHTML =
+          '<option value="none">No voucher applied</option>';
+
+        if (
+          state.currentUser.loyalty &&
+          state.currentUser.loyalty.vouchers
+        ) {
+          const activeVouchers =
+            state.currentUser.loyalty.vouchers.filter(v => !v.used);
+
           activeVouchers.forEach(v => {
             const opt = document.createElement('option');
+
             opt.value = v.code;
-            opt.textContent = `${v.title} (-₱${v.discount.toFixed(2)}) [${v.code}]`;
+            opt.textContent =
+              `${v.title} (-₱${v.discount.toFixed(2)}) [${v.code}]`;
+
             if (state.selectedVoucherCode === v.code) {
               opt.selected = true;
             }
+
             voucherSelect.appendChild(opt);
           });
         }
@@ -1989,6 +2598,7 @@ function openGuestCheckoutModal() {
 
   handleOrderTypeChange();
   handleVoucherSelectChange();
+
   modal.style.display = 'flex';
 }
 
@@ -1997,26 +2607,53 @@ function closeGuestCheckoutModal() {
 }
 
 function submitGuestOrder() {
-  const custName = document.getElementById('guestOrderName').value.trim() || 'Guest';
-  const custPhone = document.getElementById('guestOrderPhone') ? document.getElementById('guestOrderPhone').value.trim() : '';
+  const custName =
+    document.getElementById('guestOrderName').value.trim() || 'Guest';
+
+  const custPhone = document.getElementById('guestOrderPhone')
+    ? document.getElementById('guestOrderPhone').value.trim()
+    : '';
+
   const orderType = document.getElementById('guestOrderType').value;
   const payType = document.getElementById('guestPaymentType').value;
-  const deliveryAddr = document.getElementById('guestOrderAddress') ? document.getElementById('guestOrderAddress').value.trim() : '';
-  const voucherSelect = document.getElementById('guestLoyaltyVoucherSelect');
+
+  const deliveryAddr = document.getElementById('guestOrderAddress')
+    ? document.getElementById('guestOrderAddress').value.trim()
+    : '';
+
+  const voucherSelect =
+    document.getElementById('guestLoyaltyVoucherSelect');
 
   if (orderType === 'Delivery' && !deliveryAddr) {
-    showToast('Please provide a delivery address for direct delivery.', 'warning');
+    showToast(
+      'Please provide a delivery address for direct delivery.',
+      'warning'
+    );
     return;
   }
 
-  const subtotal = state.guestCart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+  const subtotal = state.guestCart.reduce(
+    (sum, i) => sum + (i.price * i.qty),
+    0
+  );
+
   let discount = 0;
   let appliedVoucherCode = null;
 
-  const isMember = state.currentUser && state.currentUser.role === 'member';
+  const isMember =
+    state.currentUser && state.currentUser.role === 'member';
 
-  if (isMember && voucherSelect && voucherSelect.value !== 'none' && state.currentUser.loyalty && state.currentUser.loyalty.vouchers) {
-    const voucher = state.currentUser.loyalty.vouchers.find(v => v.code === voucherSelect.value && !v.used);
+  if (
+    isMember &&
+    voucherSelect &&
+    voucherSelect.value !== 'none' &&
+    state.currentUser.loyalty &&
+    state.currentUser.loyalty.vouchers
+  ) {
+    const voucher = state.currentUser.loyalty.vouchers.find(
+      v => v.code === voucherSelect.value && !v.used
+    );
+
     if (voucher) {
       discount = Math.min(subtotal, voucher.discount);
       voucher.used = true;
@@ -2027,8 +2664,7 @@ function submitGuestOrder() {
   const taxableSubtotal = Math.max(0, subtotal - discount);
   const tax = taxableSubtotal * 0.12;
   const total = taxableSubtotal + tax;
-
-  const orderId = 'LAB-' + Math.floor(1000 + Math.random() * 9000);
+    const orderId = 'LAB-' + Math.floor(1000 + Math.random() * 9000);
   const newOrder = {
     id: orderId,
     customerName: custName,
@@ -2207,7 +2843,7 @@ function renderCustomerProfile() {
   const nextGoalEl = document.getElementById('tierNextGoal');
   const fillEl = document.getElementById('tierProgressFill');
   const hintEl = document.getElementById('tierPerkHint');
-  if (curNameEl) curNameEl.textContent = `${tierName} (${lifetime} lifetime pts)`;
+    if (curNameEl) curNameEl.textContent = `${tierName} (${lifetime} lifetime pts)`;
   if (nextGoalEl) nextGoalEl.textContent = nextTierGoal;
   if (fillEl) fillEl.style.width = `${progressPercent}%`;
   if (hintEl) hintEl.textContent = perkHint;
@@ -2236,8 +2872,8 @@ function renderRewardsCatalog(currentPoints) {
         </div>
         <h4 class="reward-card-title">${r.title}</h4>
         <p class="reward-card-desc">${r.desc}</p>
-        <button class="btn btn-sm ${canAfford ? 'btn-primary' : 'btn-outline'}" 
-                onclick="redeemLoyaltyReward('${r.id}')" 
+        <button class="btn btn-sm ${canAfford ? 'btn-primary' : 'btn-outline'}"
+                onclick="redeemLoyaltyReward('${r.id}')"
                 ${canAfford ? '' : 'disabled'}>
           ${canAfford ? 'Redeem Voucher' : `Need ${r.cost - currentPoints} more pts`}
         </button>
@@ -2390,7 +3026,7 @@ function saveCurrentUserProfile() {
 
   // If this user has an account in localStorage ACCOUNTS, update it
   const accounts = getStoredAccounts();
-  const idx = accounts.findIndex(a => 
+  const idx = accounts.findIndex(a =>
     (a.username && state.currentUser.username && a.username.toLowerCase() === state.currentUser.username.toLowerCase()) ||
     (a.username && state.currentUser.id && a.username.toLowerCase() === state.currentUser.id.toLowerCase())
   );
@@ -2468,7 +3104,6 @@ function renderGuestOrders() {
     `;
   }).join('');
 }
-
 // ============================================================================
 // 7. CASHIER EXPERIENCE (POS & KITCHEN QUEUE)
 // ============================================================================
@@ -2691,7 +3326,11 @@ function updatePosTicketUI() {
 function applyPosDiscountCode() {
   const input = document.getElementById('posDiscountCode');
   const code = (input ? input.value : '').trim().toUpperCase();
-  if (!code) { showToast('Enter a discount code first.', 'warning'); return; }
+  if (!code) {
+    showToast('Enter a discount code first.', 'warning');
+    return;
+  }
+
   const accounts = getStoredAccounts();
   let match = null;
   accounts.forEach(account => {
@@ -2699,7 +3338,12 @@ function applyPosDiscountCode() {
     const voucher = vouchers.find(v => String(v.code || '').toUpperCase() === code && !v.used);
     if (voucher) match = voucher;
   });
-  if (!match) { showToast('That discount code is invalid or has already been used.', 'error'); return; }
+
+  if (!match) {
+    showToast('That discount code is invalid or has already been used.', 'error');
+    return;
+  }
+
   state.posDiscount = { code, amount: Number(match.discount) || 0 };
   updatePosTicketUI();
   showToast(`Discount applied: ₱${state.posDiscount.amount.toFixed(2)} off.`, 'success');
@@ -2727,7 +3371,6 @@ function clearPosTicket() {
     updatePosTicketUI();
   }
 }
-
 function openPosModifierModal() {
   const note = prompt('Add custom order kitchen note (e.g. Extra hot, double cup, separate bag):');
   if (note && note.trim()) {
@@ -2986,8 +3629,7 @@ function renderCashierHistory() {
       <td><strong>₱${o.total.toFixed(2)}</strong></td>
       <td>${o.paymentMethod}</td>
       <td><span class="order-status-badge status-${o.status.toLowerCase()}">${o.status}</span></td>
-      <td>
-        <button class="btn btn-outline btn-sm" onclick="viewReceipt('${o.id}')">Receipt</button>
+      <td><button class="btn btn-outline btn-sm" onclick="viewReceipt('${o.id}')">Receipt</button>
       </td>
     </tr>
   `).join('');
@@ -3054,10 +3696,8 @@ function renderAdminMenuTable() {
   if (!tbody) return;
 
   const menu = getStoredMenu();
-  // Keep the admin catalog in sync with the customer-facing menu: every item
-  // with a product image is eligible to appear in the guest menu. Do not depend
-  // on reading the guest category buttons from the DOM, since that can return
-  // an empty list while the admin tab is being initialized.
+
+  // Keep the admin catalog in sync with the customer-facing menu.
   const customerMenuItems = menu.filter(item => item && item.name && item.image);
   const guestCategories = [...new Set(customerMenuItems
     .map(item => String(item.category || '').trim())
@@ -3095,7 +3735,6 @@ function renderAdminMenuTable() {
       </td>
       <td><span class="item-category-tag">${item.category || '-'}</span></td>
       <td><strong>₱${Number(item.price || 0).toFixed(2)}</strong></td>
-      <td>${item.calories || '-'}</td>
       <td>
         <button class="stock-toggle-btn ${item.inStock ? 'stock-in' : 'stock-out'}"
           onclick="toggleItemStock('${item.id}')"
@@ -3113,7 +3752,7 @@ function renderAdminMenuTable() {
   `).join('');
 
   if (!filtered.length) {
-    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:2rem; color:#786554;">No customer-menu items match this filter.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; padding:2rem; color:#786554;">No customer-menu items match this filter.</td></tr>';
   }
 }
 
@@ -3134,8 +3773,7 @@ function openAddMenuItemModal() {
   document.getElementById('editItemId').value = '';
   document.getElementById('itemFormName').value = '';
   document.getElementById('itemFormCategory').value = 'Hot Coffee';
-  document.getElementById('itemFormPrice').value = '5.00';
-  document.getElementById('itemFormCalories').value = '150';
+  document.getElementById('itemFormPrice').value = '39.00';
   document.getElementById('itemFormStock').value = 'true';
   document.getElementById('itemFormDesc').value = '';
 
@@ -3151,8 +3789,7 @@ function openEditMenuItemModal(itemId) {
   document.getElementById('editItemId').value = item.id;
   document.getElementById('itemFormName').value = item.name;
   document.getElementById('itemFormCategory').value = item.category;
-  document.getElementById('itemFormPrice').value = item.price.toFixed(2);
-  document.getElementById('itemFormCalories').value = item.calories || '';
+  document.getElementById('itemFormPrice').value = Number(item.price || 0).toFixed(2);
   document.getElementById('itemFormStock').value = item.inStock ? 'true' : 'false';
   document.getElementById('itemFormDesc').value = item.description || '';
 
@@ -3168,8 +3805,7 @@ function handleSaveMenuItem(e) {
   const editId = document.getElementById('editItemId').value;
   const name = document.getElementById('itemFormName').value.trim();
   const category = document.getElementById('itemFormCategory').value;
-  const price = parseFloat(document.getElementById('itemFormPrice').value) || 4.50;
-  const calories = parseInt(document.getElementById('itemFormCalories').value, 10) || null;
+  const price = parseFloat(document.getElementById('itemFormPrice').value) || 39;
   const inStock = document.getElementById('itemFormStock').value === 'true';
   const description = document.getElementById('itemFormDesc').value.trim();
 
@@ -3180,14 +3816,14 @@ function handleSaveMenuItem(e) {
     if (existingIndex > -1) {
       menu[existingIndex] = {
         ...menu[existingIndex],
-        name, category, price, calories, inStock, description
+        name, category, price, inStock, description
       };
       showToast('Updated "' + name + '" in catalog.', 'success');
     }
   } else {
     const newItem = {
       id: 'item-' + Date.now(),
-      name, category, price, calories, inStock, description
+      name, category, price, inStock, description
     };
     menu.push(newItem);
     showToast('Added new item "' + name + '" to catalog.', 'success');
@@ -3310,8 +3946,7 @@ function openCustomizerModal(itemId, callerRole) {
           <strong>+₱0.50</strong>
         </label>
         <label class="addon-checkbox-label">
-          <span><input type="checkbox" onchange="toggleCustomizerAddon('Salted Caramel Cold Foam', 1.00, this.checked)"> Salted Caramel Cold Foam</span>
-          <strong>+₱1.00</strong>
+          <span><input type="checkbox" onchange="toggleCustomizerAddon('Salted Caramel Cold Foam', 1.00, this.checked)"> Salted Caramel Cold Foam</strong>
         </label>
       </div>
     </div>
@@ -3500,6 +4135,7 @@ document.addEventListener('keydown', (event) => {
 // ADMIN CSV REPORT EXPORTS
 // Exports the current localStorage data as downloadable CSV files.
 // ============================================================================
+
 function csvEscape(value) {
   const normalized = value === null || value === undefined ? '' : String(value);
   return '"' + normalized.replace(/"/g, '""') + '"';
@@ -3507,8 +4143,9 @@ function csvEscape(value) {
 
 function downloadCSVReport(filename, headers, rows) {
   const csv = [headers, ...rows]
-    .map(row => row.map(csvEscape).join(','))
+      .map(row => row.map(csvEscape).join(','))
     .join('\r\n');
+
   // UTF-8 BOM helps spreadsheet apps (including Excel) display peso signs correctly.
   const blob = new Blob(['\uFEFF', csv], { type: 'text/csv;charset=utf-8;' });
   const url = URL.createObjectURL(blob);
